@@ -1856,49 +1856,6 @@ mjx-container[jax="SVG"]::-webkit-scrollbar-thumb {
 .op-fig{display:block;width:100%;max-width:300px;height:auto;margin:0.2rem auto 0;}
 @media (max-width:640px){.op-grid{grid-template-columns:1fr;}}
 </style>
-<style id="ra79-style">
-.q-card[data-q="79"] .ra-ln{margin:4px 0;line-height:2;color:var(--ink);transition:color .2s ease}
-.q-card[data-q="79"] .ra-ln.ra-dim{color:var(--ink-mute)}
-.q-card[data-q="79"] .ra-ln.ra-hot{color:var(--ruby)}
-.q-card[data-q="79"] .ra-ln .ra-u{transition:color .12s linear}
-.q-card[data-q="79"] .ra-frame{display:block;background:var(--bg-soft);padding:.6rem;border:1px solid var(--border);border-radius:8px}
-.q-card[data-q="79"] #ra79-cv{width:100%;aspect-ratio:680/430;display:block;background:transparent}
-.q-card[data-q="79"] .ra-track{height:5px;background:var(--border-soft);border-radius:999px;margin:12px 0 4px;overflow:hidden}
-.q-card[data-q="79"] .ra-fill{height:100%;width:0;background:var(--ruby);border-radius:999px;transition:width .1s linear}
-.q-card[data-q="79"] .ra-ctl{display:flex;align-items:center;gap:8px;margin:10px 0 2px;flex-wrap:wrap}
-.q-card[data-q="79"] .ra-btn{font:inherit;font-size:14px;padding:8px 14px;border-radius:8px;border:1px solid var(--border);background:var(--bg-card);color:var(--ink);cursor:pointer;display:inline-flex;align-items:center;gap:7px;transition:.15s}
-.q-card[data-q="79"] .ra-btn:hover{background:var(--bg-soft);border-color:var(--ink-mute)}
-.q-card[data-q="79"] .ra-primary{background:var(--ruby);color:var(--white);border-color:var(--ruby)}
-.q-card[data-q="79"] .ra-primary:hover{background:var(--ruby-deep);border-color:var(--ruby-deep)}
-.q-card[data-q="79"] .ra-btn:disabled{opacity:.5;cursor:default}
-.q-card[data-q="79"] .ra-phase{font-size:13px;color:var(--ink-soft);margin-left:auto}
-.q-card[data-q="79"] .ra-ico{width:15px;height:15px;display:inline-block;vertical-align:-2px}
-.q-card[data-q="79"] .ra-ln mjx-container{color:inherit}
-
-.q-card[data-q="79"] .ra-scroll{max-height:42vh;overflow-y:auto;-webkit-overflow-scrolling:touch;position:relative;margin-top:.7rem;padding:.2rem .55rem 0 .1rem;border-top:1px solid var(--border-soft)}
-.q-card[data-q="79"] .ra-scroll{scrollbar-width:thin;scrollbar-color:var(--ink-mute) transparent}
-.q-card[data-q="79"] .ra-scroll::-webkit-scrollbar{width:9px}
-.q-card[data-q="79"] .ra-scroll::-webkit-scrollbar-track{background:transparent}
-.q-card[data-q="79"] .ra-scroll::-webkit-scrollbar-thumb{background:var(--ink-mute);border-radius:8px;border:2px solid var(--bg-card)}
-.q-card[data-q="79"] .ra-scroll::-webkit-scrollbar-thumb:hover{background:var(--ink-soft)}
-
-/* ── Вступление к главе ── */
-.chapter-intro{margin:0 0 2rem;padding:1.15rem 1.35rem;border:1px solid var(--border);border-left:3px solid var(--accent);border-radius:10px;background:var(--bg-elev);}
-.chapter-intro-label{font-size:0.72rem;font-weight:600;letter-spacing:0.13em;text-transform:uppercase;color:var(--accent);margin-bottom:0.6rem;}
-.chapter-intro p{margin:0 0 0.7rem;font-size:0.96rem;line-height:1.65;color:var(--ink-soft);}
-.chapter-intro p:last-child{margin-bottom:0;}
-.chapter-intro .term{color:var(--ink);}
-
-/* ── Оглавление: заголовок главы в боковом меню ── */
-.side-chapter{margin:1.15rem 0 0.4rem;padding:0 0.25rem;font-size:0.7rem;font-weight:700;letter-spacing:0.15em;text-transform:uppercase;color:var(--accent);opacity:0.9;}
-.side-chapter:first-of-type{margin-top:0.35rem;}
-
-/* ── Пометка о терминологии ── */
-.note-term{font-weight:600;color:var(--ink);}
-
-/* ── Чертёж в вопросе «Идея линейности» ── */
-.lin-fig{display:block;width:100%;max-width:440px;height:auto;margin:1.1rem auto 0.4rem;}
-</style>
 <link rel="manifest" href="manifest.webmanifest">
 <meta name="theme-color" content="#0c0c0e" media="(prefers-color-scheme: dark)">
 <meta name="theme-color" content="#f7f4ef" media="(prefers-color-scheme: light)">
@@ -2642,16 +2599,16 @@ html.arriving .topic-header, html.arriving .q-card { opacity: 1; }
   .prax-solve > .prax-figwrap .prax-fig { margin: 0; max-width: none; }
 }
 .prax-figwrap { min-width: 0; }
-#page-practice .prax-sub {
+#page-prep .prax-sub, #page-practice .prax-sub {
   position: sticky; top: 56px; z-index: 30;
   margin: 2.6rem 0 1.1rem; padding: 12px 0 11px;
   background: var(--bg); letter-spacing: .18em;
 }
-#page-practice .prax-sub::before {
+#page-prep .prax-sub::before, #page-practice .prax-sub::before {
   content: ''; position: absolute; left: -20px; right: -20px; top: 0; bottom: 0;
   background: var(--bg); z-index: -1;
 }
-#page-practice .prax-intro { color: var(--ink-soft); }
+#page-prep .prax-intro, #page-practice .prax-intro { color: var(--ink-soft); }
 
 /* ══ ЧЕРТЕЖИ ПРАКТИКИ ══
    Было: тонкие линии и подписи в 9–10px — на телефоне неразборчиво.
@@ -2761,7 +2718,7 @@ html.arriving .topic-header, html.arriving .q-card { opacity: 1; }
   .bs-search { max-width: 520px; }
   #basicsList { max-width: 76ch; }
 
-  #page-practice .prax-sub { top: 64px; }
+  #page-prep .prax-sub, #page-practice .prax-sub { top: 64px; }
   .prax-solve { grid-template-columns: minmax(0, 1fr) minmax(0, 44%); gap: 34px; }
   .prax-solve > .prax-figwrap { top: 92px; }
 }
@@ -2841,8 +2798,6 @@ html.arriving .topic-header, html.arriving .q-card { opacity: 1; }
    с padding 18vh, и при совпадении имён он разносил вкладки по экрану. */
 .tab.is-soon { opacity: .5; }
 .tab.is-soon.on { opacity: 1; }
-/* квиза по билету в 1-м семестре пока нет */
-.tk-quiz { display: none !important; }
 
 /* экран «В разработке» */
 .soon { display: flex; flex-direction: column; align-items: flex-start; gap: 12px; padding: 18vh 0 0; }
@@ -2984,6 +2939,10 @@ html.arriving .backdrop,html.arriving .sidebar{
     </div>
     <div id="ticketBody"></div>
     <div class="tk-actions">
+      <button class="tk-quiz" id="tkQuiz" onclick="quizForCurrentTicket()">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9.5"/><path d="M9.2 9.1a2.9 2.9 0 1 1 4.1 2.7c-.8.4-1.3 1.1-1.3 2v.3"/><line x1="12" y1="17.6" x2="12" y2="17.61"/></svg>
+        <span>Квиз по этому билету</span>
+      </button>
       <button class="tk-know" id="tkKnow" onclick="toggleKnow()">
         <span class="kd" aria-hidden="true"></span><span>Знаю</span>
       </button>
@@ -2998,8 +2957,7 @@ html.arriving .backdrop,html.arriving .sidebar{
     </div>
   </section>
 
-  <!-- ЭКРАН-ЗАГЛУШКА для разделов, которые ещё не готовы («Практика», «База»).
-       Квизы включены: вкладка вызывает openQuizMenu(). -->
+  <!-- ЭКРАН-ЗАГЛУШКА для разделов, которые ещё не готовы («База»). -->
   <section class="topic-page" id="page-soon">
     <div class="soon">
       <div class="soon-eyebrow" id="soonName"></div>
@@ -3084,8 +3042,7 @@ html.arriving .backdrop,html.arriving .sidebar{
       </div>
     </div>
 
-    <!-- Правка (стр. 1): задача о нагретой пластинке убрана по замечанию
-     Г. Н. Клюшникова — предназначена для доп. материала -->
+    <!-- Правка (стр. 1): задача о нагретой пластинке убрана по замечанию Г. Н. Клюшникова -->
 
     <div class="explain">
       Усложнение при переходе от простейших систем к общим имеет принципиальное значение: системы линейных уравнений встречаются буквально во всех разделах математики, а <span class="term">линейные методы</span>, конечным продуктом которых часто являются решения линейных систем, составляют её наиболее развитую часть. Теория систем такого вида послужила в конце XIX века прототипом для создания теории интегральных уравнений.
@@ -3133,9 +3090,7 @@ html.arriving .backdrop,html.arriving .sidebar{
     <div class="explain">
       В экономических моделях линейность выражается в том, что один вектор представляется как <span class="term">произведение матрицы на другой вектор</span>. Так устроена <span class="em">модель Леонтьева</span>: если $x$ — вектор валового выпуска отраслей, $A$ — матрица прямых затрат, то вектор конечного продукта $y$ связан с $x$ линейно:
       $$y=x-Ax=(E-A)\,x.$$
-      Так же устроена и <span class="em">модель международной торговли</span>: если $x$ — вектор бюджетов стран, а $A$ — структурная матрица торговли, то вектор выручки есть $Ax$, и условие бездефицитности торговли записывается равенством
-      $$Ax=x,$$
-      то есть бюджеты образуют собственный вектор матрицы $A$ при собственном значении $1$. В обоих случаях содержательный экономический вопрос («какой выпуск обеспечит заданное потребление?», «при каких бюджетах торговля бездефицитна?») превращается в вопрос о решении линейной системы — то есть в задачу линейной алгебры. Подробнее — вопрос 1 и раздел «Дополнительный материал».
+      Содержательный экономический вопрос («какой выпуск обеспечит заданное потребление?») превращается в вопрос о решении линейной системы — то есть в задачу линейной алгебры. Подробнее — вопрос 3.
     </div>
 
     <div class="src-ref">Кострикин, ч. 1, с. 18–19; Г. Н. Клюшников, «Введение. Модельные задачи»</div>
@@ -6295,7 +6250,7 @@ html.arriving .backdrop,html.arriving .sidebar{
     <div class="def-block">
       <div class="section-tag">Ядро</div>
       <div class="def-text">
-        Пусть $V,W$ — линейные пространства над полем $K$, $f:V\to W$ — линейное отображение. <span class="term">Ядро</span> $\operatorname{Ker}f$ — множество векторов из $V$, отображающихся в нулевой вектор $W$:
+        Пусть $V,W$ — векторные пространства, $f:V\to W$ — линейное отображение. <span class="term">Ядро</span> $\operatorname{Ker}f$ — множество векторов из $V$, отображающихся в нулевой вектор $W$:
         $$\operatorname{Ker}f=\{\,v\in V\mid f(v)=0_W\,\}.$$
       </div>
     </div>
@@ -6323,14 +6278,13 @@ html.arriving .backdrop,html.arriving .sidebar{
         <ul class="props">
           <li>$\operatorname{Ker}f$ — подпространство в $V$;</li>
           <li>$\operatorname{Im}f$ — подпространство в $W$;</li>
-          <li>$f$ инъективно $\iff\operatorname{Ker}f=\{0\}$;</li>
-          <li>размерности связаны соотношением $\dim\operatorname{Ker}f+\dim\operatorname{Im}f=\dim V$ — размерность ядра плюс размерность образа равна размерности пространства-прообраза (см. вопрос 52).</li>
+          <li>$f$ инъективно $\iff\operatorname{Ker}f=\{0\}$.</li>
         </ul>
       </div>
     </div>
 
     <div class="derivation">
-      <div class="derivation-title" onclick="toggleProof(this)"><span>Доказательство свойств 1–3</span><span class="deriv-hint"></span></div>
+      <div class="derivation-title" onclick="toggleProof(this)"><span>Доказательство</span><span class="deriv-hint"></span></div>
       <div class="deriv-body">
       <div class="def-text">
         <span class="em">1. $\operatorname{Ker}f$ — подпространство в $V$.</span> Ядро непусто: $f(0)=f(0\cdot 0)=0\cdot f(0)=0$, значит $0\in\operatorname{Ker}f$. Пусть $u,v\in\operatorname{Ker}f$ и $\alpha,\beta\in\mathbb{R}$. Тогда
@@ -6368,14 +6322,14 @@ html.arriving .backdrop,html.arriving .sidebar{
     <div class="def-block">
       <div class="section-tag">Определение</div>
       <div class="def-text">
-        Пусть $V,W$ — конечномерные вещественные пространства, $f:V\to W$ — линейное отображение, $(v_1,\ldots,v_n)$ — базис $V$, $(w_1,\ldots,w_m)$ — базис $W$. <span class="term">Матрицей отображения</span> $f$ в этих базисах называется матрица $A\in\mathbb{R}^{m\times n}$, у которой $j$-й столбец — координаты вектора $f(v_j)$ в базисе $(w_1,\ldots,w_m)$.
+        Пусть $V,W$ — векторные пространства, $\dim V=n$, $\dim W=m$, $f:V\to W$ — линейное отображение, $(v_1,\ldots,v_n)$ — базис $V$, $(w_1,\ldots,w_m)$ — базис $W$. <span class="term">Матрицей линейного отображения</span> $f$ в этих базисах называется матрица $A\in M_{m\times n}(\mathbb{R})$, у которой $j$-й столбец — координаты вектора $f(v_j)$ в базисе $(w_1,\ldots,w_m)$.
       </div>
     </div>
 
     <div class="explain">
-      Матрица полностью задаёт отображение в координатах: если отождествить вектор с его координатным столбцом, действие оператора записывается просто как умножение на матрицу,
-      $$\mathcal{A}(v)=Av.$$
-       Размер матрицы — $m\times n$ ($m=\dim W$ строк, $n=\dim V$ столбцов), а её ранг равен рангу отображения $\dim\operatorname{Im}f$.
+      Матрица полностью задаёт отображение в координатах: если $x$ — координатный столбец вектора $v$ в базисе $(v_1,\ldots,v_n)$, то координатный столбец вектора $f(v)$ в базисе $(w_1,\ldots,w_m)$ равен
+      $$y=Ax.$$
+      Размер матрицы — $m\times n$ ($m=\dim W$ строк, $n=\dim V$ столбцов), а её ранг равен рангу отображения $\dim\operatorname{Im}f$.
     </div>
 
 
@@ -6402,11 +6356,39 @@ html.arriving .backdrop,html.arriving .sidebar{
   
 </div>
 <div class="q-part">
-<div class="q-part-title">Теорема об изменении матрицы линейного оператора при переходе к новому базису</div>
+<div class="q-part-title">Теорема об изменении матрицы линейного отображения при смене базисов</div>
 
 
     <div class="thm-box">
-      <div class="thm-label">Теорема (об изменении матрицы линейного оператора при переходе к новому базису)</div>
+      <div class="thm-label">Теорема (об изменении матрицы линейного отображения при смене базисов)</div>
+      <div class="def-text">
+        Пусть $f:V\to W$ — линейное отображение, $A$ — его матрица в базисах $(v_1,\ldots,v_n)$ и $(w_1,\ldots,w_m)$, $A'$ — в базисах $(v_1',\ldots,v_n')$ и $(w_1',\ldots,w_m')$. Если $C$ — матрица перехода от $(v_1,\ldots,v_n)$ к $(v_1',\ldots,v_n')$, а $D$ — матрица перехода от $(w_1,\ldots,w_m)$ к $(w_1',\ldots,w_m')$, то
+        $$A'=D^{-1}AC.$$
+      </div>
+    </div>
+
+    <div class="derivation collapsed">
+      <div class="derivation-title" onclick="toggleProof(this)"><svg class="deriv-chevron" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="6 9 12 15 18 9"/></svg><span>Доказательство</span><span class="deriv-hint"></span></div>
+      <div class="deriv-body">
+      <div class="def-text">
+        Пусть $x$ и $x'$ — координатные столбцы вектора $v\in V$ в старом и новом базисах $V$, а $y$ и $y'$ — координатные столбцы вектора $f(v)$ в старом и новом базисах $W$. По определению матрицы линейного отображения
+          $$y=Ax,\qquad y'=A'x',$$
+          а по правилу преобразования координат (вопрос 38)
+          $$x=Cx',\qquad y=Dy'.$$
+          Поэтому
+          $$ACx'=Ax=y=Dy'=DA'x'.$$
+          Равенство $ACx'=DA'x'$ верно для любого столбца $x'$, значит, $AC=DA'$. Матрица перехода $D$ обратима, поэтому $A'=D^{-1}AC$. $\blacksquare$
+      </div>
+      </div>
+    </div>
+
+</div>
+<div class="q-part">
+<div class="q-part-title">Следствие об изменении матрицы линейного оператора при переходе к новому базису</div>
+
+
+    <div class="thm-box">
+      <div class="thm-label">Следствие (об изменении матрицы линейного оператора при переходе к новому базису)</div>
       <div class="def-text">
         Матрица $A'$ линейного оператора $\mathcal{A}$ в базисе $\{e_1',\ldots,e_n'\}$ получается из матрицы $A$ того же оператора в базисе $\{e_1,\ldots,e_n\}$ по формуле
         $$A'=C^{-1}AC,$$
@@ -6418,7 +6400,7 @@ html.arriving .backdrop,html.arriving .sidebar{
       <div class="derivation-title" onclick="toggleProof(this)"><svg class="deriv-chevron" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="6 9 12 15 18 9"/></svg><span>Доказательство</span><span class="deriv-hint"></span></div>
       <div class="deriv-body">
         <div class="def-text">
-          Пусть $x$ — координатный столбец произвольного вектора в старом базисе, $x'$ — его координатный столбец в новом. Обозначим $y=\mathcal{A}x$ и $y'$ — координатные столбцы образа в тех же базисах. По определению матрицы оператора
+          Это теорема при $W=V$: в $V$ и в $W$ берутся одни и те же базисы, поэтому $D=C$. В лекции равенство доказано напрямую. Пусть $x$ и $x'$ — координатные столбцы произвольного вектора $v$ в старом и новом базисах, $y$ и $y'$ — координатные столбцы вектора $\mathcal{A}v$ в тех же базисах. По определению матрицы оператора
           $$y=Ax,\qquad y'=A'x',$$
           а по правилу преобразования координат (вопрос 38)
           $$x=Cx',\qquad y=Cy'.$$
@@ -6489,7 +6471,7 @@ html.arriving .backdrop,html.arriving .sidebar{
     <div class="explain">
       Смысл теоремы: размерность пространства-прообраза распределяется между ядром и образом. Чем больше векторов отображение «схлопывает» в нуль (то есть чем больше $\dim\operatorname{Ker}f$), тем меньше остаётся на образ — и наоборот. Отсюда сразу следует: если $\operatorname{Ker}f=\{0\}$, то $\dim\operatorname{Im}f=\dim V$.
       <br><br>
-      <span class="note-term">О терминологии.</span> В некоторой литературе величину $\dim\operatorname{Im}f$ называют <span class="em">рангом</span>, а $\dim\operatorname{Ker}f$ — <span class="em">дефектом</span> отображения, и саму теорему записывают как «ранг + дефект = $\dim V$». В нашем курсе этими терминами не пользуемся и говорим просто о размерности образа и размерности ядра.
+      <span class="note-term">О терминологии.</span> Величину $\dim\operatorname{Im}f$ называют <span class="em">рангом</span> отображения $f$; по теореме о связи матриц с линейными отображениями (вопрос 51) он равен рангу матрицы отображения $f$.
     </div>
 
     <div class="src-ref">Г. Н. Клюшников, «Линейные операторы»</div>
@@ -6545,11 +6527,11 @@ html.arriving .backdrop,html.arriving .sidebar{
         <div class="op-grid">
 
           <div class="op-item">
-            <div class="op-cap"><span class="em">Нулевой оператор</span> $\mathcal{O}$ переводит любой вектор в нулевой: $\mathcal{O}v=0$. Матрица в любом базисе нулевая, $\operatorname{Im}\mathcal{O}=\{0\}$, ранг равен $0$, ядро — всё пространство.</div>
+            <div class="op-cap"><span class="em">Нулевой оператор</span> $O$ переводит любой вектор в нулевой: $Ov=0$. Матрица в любом базисе нулевая, $\operatorname{Im}O=\{0\}$, ранг равен $0$, ядро — всё пространство.</div>
           </div>
 
           <div class="op-item">
-            <div class="op-cap"><span class="em">Тождественный оператор</span> $\mathcal{E}$ оставляет каждый вектор на месте: $\mathcal{E}v=v$. Матрица в любом базисе единичная, $\operatorname{Ker}\mathcal{E}=\{0\}$, ранг равен $n$. Противоположный крайний случай к $\mathcal{O}$.</div>
+            <div class="op-cap"><span class="em">Тождественный оператор</span> $E$ оставляет каждый вектор на месте: $Ev=v$. Матрица в любом базисе единичная, $\operatorname{Ker}E=\{0\}$, ранг равен $n$. Противоположный крайний случай к $O$.</div>
           </div>
 
           <div class="op-item">
@@ -6579,7 +6561,7 @@ html.arriving .backdrop,html.arriving .sidebar{
           </div>
 
           <div class="op-item">
-            <div class="op-cap"><span class="em">Оператор поворота</span> плоскости $\mathbb{R}^2$ на угол $\alpha$; в базисе $(1,i)$
+            <div class="op-cap"><span class="em">Оператор поворота</span> плоскости $\mathbb{R}^2$ на угол $\alpha$; в стандартном базисе
             $$A=\begin{pmatrix}\cos\alpha & -\sin\alpha\\\sin\alpha & \cos\alpha\end{pmatrix}.$$
             Длины векторов и углы между ними сохраняются.</div>
             <svg class="op-fig" viewBox="0 0 290 216" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Оператор поворота плоскости: вектор x поворачивается на угол альфа, длина сохраняется">
@@ -6635,7 +6617,7 @@ html.arriving .backdrop,html.arriving .sidebar{
           </div>
 
           <div class="op-item">
-            <div class="op-cap"><span class="em">Оператор дифференцирования:</span> на $P_n=\langle 1,t,\ldots,t^{n-1}\rangle$ (многочлены степени $\le n-1$) $\;D_t=d/dt$ действует по правилу $D_t f(t)=f'(t)$. Ядро — константы, поэтому оператор не инъективен.</div>
+            <div class="op-cap"><span class="em">Оператор дифференцирования:</span> на $P_n=\langle 1,t,\ldots,t^{n-1}\rangle$ (многочлены степени $\le n-1$) $\;D=\dfrac{d}{dt}$ действует по правилу $Df(t)=f'(t)$. Ядро — константы, поэтому оператор не инъективен.</div>
             <svg class="op-fig" viewBox="0 0 300 216" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Оператор дифференцирования переводит базисные многочлены 1, t, t в квадрате, t в кубе в 0, 1, 2t, 3t в квадрате; константы образуют ядро">
             <text x="60" y="24" font-size="11" fill="var(--ink-mute)" font-family="inherit" text-anchor="middle">базис</text>
             <text x="232" y="24" font-size="11" fill="var(--ink-mute)" font-family="inherit" text-anchor="middle">образ</text>
@@ -6681,13 +6663,13 @@ html.arriving .backdrop,html.arriving .sidebar{
   </div>
   <div class="q-body">
 <div class="q-part">
-<div class="q-part-title">Аннулирующий многочлен линейного оператора (с примерами)</div>
+<div class="q-part-title">Аннулирующий многочлен линейного оператора</div>
 
 
     <div class="def-block">
       <div class="section-tag">Определение</div>
       <div class="def-text">
-        <span class="term">Аннулирующим многочленом</span> линейного оператора $A$ называется такой многочлен $f(t)$, что $f(A)=0$.
+        <span class="term">Аннулирующим многочленом</span> линейного оператора $A$ называется такой многочлен $f(t)$, что $f(A)=O$.
       </div>
     </div>
 
@@ -6703,6 +6685,17 @@ html.arriving .backdrop,html.arriving .sidebar{
       <div class="section-tag">Определение</div>
       <div class="def-text">
         <span class="term">Минимальным многочленом</span> линейного оператора $A$ называется аннулирующий многочлен наименьшей степени со старшим коэффициентом, равным $1$.
+      </div>
+    </div>
+
+    <div class="example-card">
+      <div class="example-card-title from-lecture">Примеры (из лекции)</div>
+      <div class="example-card-body">
+        <ul class="props">
+          <li>Нулевой оператор $O$: $\mu_O(t)=t$.</li>
+          <li>Оператор дифференцирования $D$ на многочленах степени $\le3$: многочлен $t^4$ аннулирующий, так как $D^4=O$. Минимальный многочлен делит $t^4$, а $D^3t^3=6\ne0$, поэтому $\mu_D(t)=t^4$.</li>
+          <li>Оператор проектирования $P$: $P^2=P$, т. е. $t^2-t$ — аннулирующий многочлен. Если $P\ne O$ и $P\ne E$, то $\mu_P(t)=t^2-t$.</li>
+        </ul>
       </div>
     </div>
 
@@ -6749,7 +6742,14 @@ html.arriving .backdrop,html.arriving .sidebar{
     <div class="def-block">
       <div class="section-tag">Определение</div>
       <div class="def-text">
-        Линейный оператор $A$ называется <span class="term">нильпотентным</span>, если $A^m=\mathcal{O}$ для некоторого $m\in\mathbb{N}$; наименьшее такое $m$ называется <span class="term">индексом нильпотентности</span>.
+        Линейный оператор $A$ называется <span class="term">нильпотентным</span>, если $A^m=O$ для некоторого $m\in\mathbb{N}$; наименьшее такое $m$ называется <span class="term">индексом нильпотентности</span>.
+      </div>
+    </div>
+
+    <div class="example-card">
+      <div class="example-card-title from-lecture">Пример (из лекции)</div>
+      <div class="example-card-body">
+        У нулевого оператора $O$ индекс нильпотентности равен $1$. У оператора дифференцирования $D$ на многочленах степени не выше $3$ он равен $4$: $D^4=O$, но $D^3\ne O$.
       </div>
     </div>
 
@@ -6776,7 +6776,7 @@ html.arriving .backdrop,html.arriving .sidebar{
       <div class="section-tag">Определение</div>
       <div class="def-text">
         Подпространство $U\subset V$ называется <span class="term">инвариантным</span> относительно линейного оператора $A:V\to V$, если
-        $$A(U)\subset U.$$
+        $$AU\subseteq U.$$
       </div>
     </div>
 
@@ -6788,7 +6788,9 @@ html.arriving .backdrop,html.arriving .sidebar{
           <li>$\operatorname{Ker}A$ — инвариантное подпространство;</li>
           <li>$\{0\}$ — нулевое подпространство;</li>
           <li>$V$ — всё пространство;</li>
-          <li>если $\lambda$ — собственное значение оператора $A$, то соответствующее собственное подпространство $V_{\lambda}=\{v\in V\mid Av=\lambda v\}$ инвариантно относительно $A$.</li>
+          <li>если $\lambda$ — собственное значение оператора $A$, то соответствующее собственное подпространство $V_{\lambda}=\{v\in V\mid Av=\lambda v\}$ инвариантно относительно $A$;</li>
+          <li>$P_n$ — пространство многочленов степени $\le n-1$, $D$ — оператор дифференцирования: $\{0\}\subset V_1\subset\ldots\subset V_n=P_n$ — цепочка инвариантных подпространств, где $V_j$ — многочлены степени $\le j-1$;</li>
+          <li>оператор поворота плоскости на угол $\alpha$, $0\lt\alpha\lt\pi$, не имеет нетривиальных инвариантных подпространств (отличных от $\{0\}$ и всей плоскости).</li>
         </ul>
       </div>
     </div>
@@ -6861,6 +6863,10 @@ html.arriving .backdrop,html.arriving .sidebar{
       </div>
     </div>
 
+    <div class="explain">
+      Если $Ax=\lambda x$, то $A^kx=\lambda^kx$ для любого $k\in\mathbb{N}$ и $f(A)x=f(\lambda)x$ для любого многочлена $f\in\mathbb{R}[t]$. Поэтому если $f(A)=O$, то $f(\lambda)=0$ для каждого собственного значения $\lambda$ оператора $A$.
+    </div>
+
 
     <div class="src-ref">Г. Н. Клюшников, «Линейные операторы»</div>
   
@@ -6893,6 +6899,15 @@ html.arriving .backdrop,html.arriving .sidebar{
       </div>
     </div>
 
+    <div class="example-card">
+      <div class="example-card-title from-lecture">Примеры (из лекции)</div>
+      <div class="example-card-body">
+        $P_{xy}$ — оператор проектирования на плоскость $Oxy$, $P_{xy}=\begin{pmatrix}1&0&0\\0&1&0\\0&0&0\end{pmatrix}$. Равенство $P_{xy}x=\lambda x$ в координатах: $x_1=\lambda x_1$, $x_2=\lambda x_2$, $0=\lambda x_3$. Значение $\lambda=1$ собственное, $V_1$ — плоскость $Oxy$, $\dim V_1=2$.
+        <br><br>
+        $P_z$ — оператор проектирования на ось $Oz$, $P_z=\begin{pmatrix}0&0&0\\0&0&0\\0&0&1\end{pmatrix}$: $0=\lambda x_1$, $0=\lambda x_2$, $x_3=\lambda x_3$. Значение $\lambda=1$ собственное, $V_1$ — ось $Oz$, $\dim V_1=1$.
+      </div>
+    </div>
+
 
     <div class="src-ref">Г. Н. Клюшников, «Линейные операторы»</div>
   
@@ -6915,8 +6930,9 @@ html.arriving .backdrop,html.arriving .sidebar{
     <div class="def-block">
       <div class="section-tag">Условие</div>
       <div class="def-text">
-        Существование собственного вектора записывается в виде $\;(A-\lambda E)x=0$, $x\neq 0$, то есть $\operatorname{Ker}(A-\lambda E)\neq 0$. Это значит, что оператор $A-\lambda E$ вырожден:
+        Существование собственного вектора записывается в виде $\;(A-\lambda E)x=0$, $x\neq 0$, то есть $\operatorname{Ker}(A-\lambda E)\neq\{0\}$. Это значит, что $\operatorname{rang}(A-\lambda E)\lt n$, где $n=\dim V$, т. е.
         $$\det(A-\lambda E)=0.$$
+        Размерность собственного подпространства: $\dim V_\lambda=n-\operatorname{rang}(A-\lambda E)$.
       </div>
     </div>
 
@@ -6931,8 +6947,8 @@ html.arriving .backdrop,html.arriving .sidebar{
     <div class="def-block">
       <div class="section-tag">Определение</div>
       <div class="def-text">
-        <span class="term">Характеристическим многочленом</span> матрицы $A$ называется определитель матрицы $tI-A$, развёрнутый в многочлен степени $n$ со старшим коэффициентом $1$:
-        $$\chi_A(t)=\det(tI-A)=t^n+a_1 t^{n-1}+\dots+a_{n-1}t+a_n.$$
+        <span class="term">Характеристическим многочленом</span> матрицы $A$ называется определитель матрицы $tE-A$, развёрнутый в многочлен степени $n$ со старшим коэффициентом $1$:
+        $$\chi_A(t)=\det(tE-A)=t^n+a_1 t^{n-1}+\dots+a_{n-1}t+a_n.$$
         Уравнение $\chi_A(t)=0$ называется <span class="term">характеристическим уравнением</span>.
       </div>
     </div>
@@ -6964,7 +6980,7 @@ html.arriving .backdrop,html.arriving .sidebar{
       <div class="section-tag">Определение</div>
       <div class="def-text">
         <span class="term">Алгебраической кратностью</span> собственного значения $\lambda$ оператора $A$ называется кратность $\lambda$ как корня характеристического многочлена
-        $$\chi_A(t)=\det(tI-A)=t^n+a_1 t^{n-1}+\dots+a_{n-1}t+a_n.$$
+        $$\chi_A(t)=\det(tE-A)=t^n+a_1 t^{n-1}+\dots+a_{n-1}t+a_n.$$
       </div>
     </div>
 
@@ -6980,6 +6996,15 @@ html.arriving .backdrop,html.arriving .sidebar{
       <div class="thm-label">Теорема</div>
       <div class="def-text">
         Геометрическая кратность собственного значения $\lambda$ не превосходит его алгебраической кратности.
+      </div>
+    </div>
+
+    <div class="example-card">
+      <div class="example-card-title from-lecture">Пример (из лекции)</div>
+      <div class="example-card-body">
+        $A=\begin{pmatrix}2&1&0\\0&2&0\\0&0&3\end{pmatrix}$, $\;\det(A-\lambda E)=(2-\lambda)^2(3-\lambda)$.
+        <br>Алгебраическая кратность $\lambda_1=2$ равна $2$, алгебраическая кратность $\lambda_2=3$ равна $1$.
+        <br>Геометрические кратности обоих собственных значений равны $1$: $\dim\operatorname{Ker}(A-\lambda_1E)=\dim\operatorname{Ker}(A-\lambda_2E)=1$. У $\lambda_1=2$ геометрическая кратность меньше алгебраической.
       </div>
     </div>
 
@@ -7073,7 +7098,7 @@ html.arriving .backdrop,html.arriving .sidebar{
     <div class="thm-box">
       <div class="thm-label">Теорема (достаточное условие диагонализируемости)</div>
       <div class="def-text">
-        Пусть $A$ — линейный оператор на $n$-мерном векторном пространстве $V$ над $\mathbb{R}$. Если характеристический многочлен $\chi_A(t)$ имеет $n$ попарно различных вещественных корней $\lambda_1,\ \lambda_2,\ \dots,\ \lambda_n$, то есть спектр оператора прост, то оператор $A$ диагонализируем.
+        Пусть $A$ — линейный оператор на $n$-мерном векторном пространстве $V$ над $\mathbb{R}$. Если характеристический многочлен $\chi_A(t)$ имеет $n$ попарно различных вещественных корней $\lambda_1,\ \lambda_2,\ \dots,\ \lambda_n$, то оператор $A$ диагонализируем.
         <br><br>
         Собственные векторы $e_1,\ e_2,\ \dots,\ e_n$, отвечающие этим собственным значениям, линейно независимы, а $n$ линейно независимых векторов $n$-мерного пространства образуют базис. В этом базисе матрица оператора имеет вид
         $$A=\begin{pmatrix}\lambda_1 & 0 & \cdots & 0\\0 & \lambda_2 & \cdots & 0\\\vdots & \vdots & \ddots & \vdots\\0 & 0 & \cdots & \lambda_n\end{pmatrix}.$$
@@ -7236,6 +7261,17 @@ html.arriving .backdrop,html.arriving .sidebar{
       <div class="def-text">
         <span class="term">Нормой</span> (длиной) вектора $v\in V$ называется неотрицательное вещественное число
         $$\|v\|=\sqrt{(v,v)}.$$
+      </div>
+    </div>
+
+    <div class="def-block">
+      <div class="section-tag">Вычисление в $\mathbb{R}^n$ и $\mathbb{R}^3$</div>
+      <div class="def-text">
+        Для стандартного скалярного произведения $(x,y)=\sum_{j=1}^{n}x_jy_j$:
+        $$\|x\|=\sqrt{\sum_{j=1}^{n}x_j^2};$$
+        при $n=3$:
+        $$\|x\|=\sqrt{x_1^2+x_2^2+x_3^2}.$$
+        Например, для $x=(1,4,8)\in\mathbb{R}^3$: $\|x\|=\sqrt{1+16+64}=9$.
       </div>
     </div>
 
@@ -7509,9 +7545,40 @@ html.arriving .backdrop,html.arriving .sidebar{
     <div class="thm-box">
       <div class="thm-label">Теорема</div>
       <div class="def-text">
-        Пусть $e_1,\ldots,e_m$ — система из $m$ линейно независимых векторов евклидова пространства $V$. Тогда существует ортонормированная система $e_1',\ldots,e_m'$ такая, что линейные оболочки
-        $$L_i=\langle e_1,\ldots,e_i\rangle\quad\text{и}\quad L_i'=\langle e_1',\ldots,e_i'\rangle$$
-        совпадают при $i=1,2,\ldots,m$ ($m\le n$).
+        Пусть $e_1,\ldots,e_m$ — линейно независимая система векторов евклидова векторного пространства $V$, $\dim V=n$. Тогда в $V$ существует ортонормированная система $e_1',\ldots,e_m'$ такая, что линейные оболочки
+        $$L_j=\langle e_1,\ldots,e_j\rangle\quad\text{и}\quad L_j'=\langle e_1',\ldots,e_j'\rangle$$
+        совпадают при $j=1,2,\ldots,m$ ($m\le n$).
+      </div>
+    </div>
+
+    <div class="def-block">
+      <div class="section-tag">Процесс ортогонализации (доказательство теоремы)</div>
+      <div class="def-text">
+        Положим $e_1'=\dfrac{e_1}{\|e_1\|}$; тогда $L_1=\langle e_1\rangle=\langle e_1'\rangle=L_1'$.
+        <br><br>
+        Пусть ортонормированная система $e_1',\ldots,e_k'$ уже построена и $L_k=L_k'$ ($k\lt m$). Тогда
+        $$L_{k+1}=\langle e_1,\ldots,e_k,e_{k+1}\rangle=\langle e_1,\ldots,e_k,v\rangle,$$
+        где
+        $$v=e_{k+1}-\sum_{j=1}^{k}\lambda_je_j'.$$
+        Подберём коэффициенты $\lambda_j$ так, чтобы $v\perp L_k'$:
+        $$(v,e_j')=(e_{k+1},e_j')-\sum_{i=1}^{k}\lambda_i(e_i',e_j')=$$
+        $$=(e_{k+1},e_j')-\lambda_j=0,$$
+        откуда $\lambda_j=(e_{k+1},e_j')$, $1\le j\le k$. Вектор $v\ne0$, так как $e_{k+1}\notin L_k$. Нормируем его:
+        $$e_{k+1}'=\frac{v}{\|v\|}.$$
+        Тогда $e_1',\ldots,e_{k+1}'$ — ортонормированная система и $L_{k+1}=L_{k+1}'$. $\blacksquare$
+      </div>
+    </div>
+
+    <div class="example-card">
+      <div class="example-card-title my-example">Пример</div>
+      <div class="example-card-body">
+        В $\mathbb{R}^3$ со стандартным скалярным произведением ортогонализуем систему $e_1=(1,1,0)$, $e_2=(1,0,1)$:
+        $$e_1'=\frac{e_1}{\|e_1\|}=\tfrac{1}{\sqrt2}(1,1,0),$$
+        $$\lambda_1=(e_2,e_1')=\tfrac{1}{\sqrt2},$$
+        $$v=e_2-\lambda_1e_1'=(1,0,1)-\tfrac12(1,1,0)=$$
+        $$=\bigl(\tfrac12,-\tfrac12,1\bigr),\qquad \|v\|=\sqrt{\tfrac32},$$
+        $$e_2'=\frac{v}{\|v\|}=\tfrac{1}{\sqrt6}(1,-1,2).$$
+        Проверка: $(e_1',e_2')=\frac{1-1+0}{\sqrt{12}}=0$, $\|e_2'\|=\frac{\sqrt{1+1+4}}{\sqrt6}=1$.
       </div>
     </div>
 
@@ -7529,9 +7596,9 @@ html.arriving .backdrop,html.arriving .sidebar{
       <div class="def-text">
         Пусть $\{e_1',\ldots,e_k'\}$ — ортонормированная система в евклидовом векторном пространстве $V$, $\dim V=n$. Ортонормированная система линейно независима (вопрос 63), поэтому её можно дополнить до базиса всего пространства (вопрос 37):
         $$e_1',\ldots,e_k',\;f_{k+1},\ldots,f_n.$$
-        Применим к этому базису процесс ортогонализации. Первые $k$ векторов уже ортонормированы, и процесс их не меняет: на шаге $j\le k$ вычитаемая сумма $\sum_{i&lt;j}(e_j',e_i')e_i'$ равна нулю, а нормировка ничего не даёт, так как $\|e_j'\|=1$. Остальные векторы $f_{k+1},\ldots,f_n$ процесс превращает в $e_{k+1}',\ldots,e_n'$, ортогональные всем предыдущим.
+        Применим к этому базису процесс ортогонализации. Первые $k$ векторов уже ортонормированы, и процесс их не меняет: на шаге $j\le k$ вычитаемая сумма $\sum_{i\lt j}(e_j',e_i')e_i'$ равна нулю, а нормировка ничего не даёт, так как $\|e_j'\|=1$. Остальные векторы $f_{k+1},\ldots,f_n$ процесс превращает в $e_{k+1}',\ldots,e_n'$, ортогональные всем предыдущим.
         <br><br>
-        В результате получается ортонормированная система из $n$ векторов, содержащая исходную; по теореме о существовании ортонормированного базиса (вопрос 63) это базис $V$. $\blacksquare$
+        В результате получается ортонормированная система из $n$ векторов, содержащая исходную. По теореме её линейная оболочка совпадает с оболочкой исходного базиса, т. е. со всем $V$, поэтому это ортонормированный базис $V$. $\blacksquare$
       </div>
       </div>
     </div>
@@ -7619,172 +7686,108 @@ html.arriving .backdrop,html.arriving .sidebar{
   </div>
 </section>
 
-<section class="topic-page" id="page-s17">
+<!-- PREP — подготовка: конструктор варианта, квизы по главам, задачи (как в algebra-sem2.html) -->
+<section class="topic-page" id="page-prep">
   <div class="topic-header">
-    <div class="topic-eyebrow">Не входит в список вопросов</div>
-    <h1 class="topic-title">Дополнительный материал</h1>
+    <div class="topic-eyebrow">Подготовка к экзамену</div>
+    <h1 class="topic-title">Подготовка</h1>
   </div>
-  <div class="questions-list">
 
-<!-- 67. Вычисление матричных многочленов приведением матрицы к диаго -->
-<div class="q-card" data-q="67" data-text="вычисление матричных многочленов диагональный вид степень матрицы подобие">
-  <div class="q-head" onclick="toggleCard(this)">
-    <span class="q-num">67</span>
-    <span class="q-title">Вычисление матричных многочленов приведением матрицы к диагональному виду</span>
-    <button class="q-toggle"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="6 9 12 15 18 9"/></svg></button>
+  <style>
+  #page-prep .pr-modes{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin:1.4rem 0 1.8rem}
+  @media(max-width:640px){#page-prep .pr-modes{grid-template-columns:1fr}}
+  #page-prep .pr-card{padding:1.1rem 1.2rem;border:1px solid var(--border);border-radius:10px;
+    background:var(--bg-card);cursor:pointer;transition:border-color .15s,transform .12s;text-align:left;
+    font-family:inherit}
+  #page-prep .pr-card:hover{border-color:var(--ruby);transform:translateY(-1px)}
+  #page-prep .pr-card.on{border-color:var(--ruby);box-shadow:inset 0 0 0 1px var(--ruby)}
+  #page-prep .pr-card b{display:block;font-size:1.02rem;margin-bottom:.3rem;color:var(--ink)}
+  #page-prep .pr-card span{font-size:.86rem;color:var(--ink-mute);line-height:1.45}
+  #page-prep .pr-pane{display:none}
+  #page-prep .pr-pane.on{display:block}
+  #page-prep .pr-bar{display:flex;flex-wrap:wrap;gap:9px;align-items:center;margin:0 0 1.4rem}
+  #page-prep .pr-btn{padding:9px 17px;border:1px solid var(--border);border-radius:7px;
+    background:var(--bg-card);color:var(--ink);font-size:.92rem;font-weight:500;cursor:pointer;font-family:inherit}
+  #page-prep .pr-btn:hover{border-color:var(--ruby)}
+  #page-prep .pr-btn.pr-main{background:var(--ruby);border-color:var(--ruby);color:var(--white)}
+  #page-prep .pr-hint{font-size:.85rem;color:var(--ink-mute)}
+  #page-prep .pr-themes{display:grid;grid-template-columns:repeat(auto-fill,minmax(250px,1fr));gap:10px}
+  #page-prep .pr-theme{padding:.95rem 1.1rem;border:1px solid var(--border);border-radius:9px;
+    background:var(--bg-card);cursor:pointer;text-align:left;transition:border-color .15s,transform .12s;font-family:inherit}
+  #page-prep .pr-theme:hover{border-color:var(--ruby);transform:translateY(-1px)}
+  #page-prep .pr-theme b{display:block;font-size:.97rem;color:var(--ink);margin-bottom:.22rem}
+  #page-prep .pr-theme span{font-size:.81rem;color:var(--ink-mute)}
+  #page-prep .pr-skel{cursor:default;opacity:.7;animation:prPulse 1.2s ease-in-out infinite}
+  #page-prep .pr-skel:hover{border-color:var(--border);transform:none}
+  @keyframes prPulse{0%,100%{opacity:.55}50%{opacity:.9}}
+  #page-prep .pr-var{border:1px solid var(--border);border-radius:10px;padding:1.5rem 1.6rem;background:var(--bg-card)}
+  @media(max-width:640px){#page-prep .pr-var{padding:1.1rem 1rem}}
+  #page-prep .pr-var h3{margin:0 0 .3rem;font-size:1.12rem;color:var(--ink)}
+  #page-prep .pr-sub{font-size:.84rem;color:var(--ink-mute);margin:0 0 1.3rem}
+  #page-prep .pr-part{font-size:.72rem;letter-spacing:.12em;text-transform:uppercase;
+    color:var(--ink-mute);margin:1.4rem 0 .6rem}
+  #page-prep .pr-list{counter-reset:v;list-style:none;padding:0;margin:0}
+  #page-prep .pr-list.pr-cont{counter-reset:v 5}
+  #page-prep .pr-list li{counter-increment:v;position:relative;padding:0 0 0 2.3rem;margin:0 0 1rem;
+    line-height:1.6;color:var(--ink)}
+  #page-prep .pr-list li::before{content:counter(v) ".";position:absolute;left:0;top:0;
+    color:var(--ruby);font-weight:600;font-size:.95rem}
+  #page-prep .pr-tag{display:block;font-size:.78rem;color:var(--ink-mute);margin-top:.25rem}
+  #page-prep .pr-tag a{color:var(--ruby);cursor:pointer;text-decoration:none;border-bottom:1px dotted currentColor}
+  #page-prep .pr-list mjx-container[display="true"]{overflow-x:auto;overflow-y:hidden;max-width:100%}
+  /* Печать: гасим страницу через visibility, всё делаем чёрным (на тёмной теме формулы
+     ушли бы в белый по белому) и ужимаем вёрстку, чтобы вариант влезал на лист. */
+  @media print{
+    body *{visibility:hidden!important}
+    #prVar,#prVar *{visibility:visible!important}
+    #prVar{position:absolute;left:0;top:0;width:100%;margin:0;padding:0}
+    #prVar,#prVar *{color:#000!important;background:transparent!important;
+      border-color:#000!important;text-shadow:none!important}
+    #prVar mjx-container,#prVar mjx-container *{color:#000!important}
+    #prVar svg,#prVar svg *{fill:#000!important;stroke:#000!important}
+    #prVar .pr-var{border:none;padding:0;background:none}
+    #prVar h3{font-size:13pt;margin:0 0 2pt}
+    #prVar .pr-sub{font-size:8.5pt;margin:0 0 8pt}
+    #prVar .pr-part{font-size:7.5pt;margin:9pt 0 4pt;letter-spacing:.1em}
+    #prVar .pr-list li{font-size:9.5pt;line-height:1.35;margin:0 0 5pt;padding-left:16pt;break-inside:avoid}
+    #prVar .pr-list li::before{font-size:9pt}
+    #prVar .pr-tag{display:none}
+    #prVar mjx-container[display="true"]{margin:2pt 0!important}
+    .tabbar,.topbar,.sidebar,.backdrop{display:none!important}
+    @page{margin:14mm}
+  }
+  </style>
+
+  <div class="pr-modes">
+    <button class="pr-card on" data-pane="var">
+      <b>Собрать вариант</b>
+      <span>Экзаменационный билет как в демонстрационных вариантах: пять вопросов теории и пять задач</span>
+    </button>
+    <button class="pr-card" data-pane="theory">
+      <b>Теория</b>
+      <span>Квизы по главам курса с разбором каждого ответа</span>
+    </button>
+    <button class="pr-card" data-pane="tasks">
+      <b>Задачи</b>
+      <span>Задачи из «Списка задач к экзамену» с пошаговым решением</span>
+    </button>
   </div>
-  <div class="q-body">
 
-
-    <div class="def-block">
-      <div class="section-tag">Метод</div>
-      <div class="def-text">
-        Линейному оператору $A$ в некотором базисе соответствует матрица $A$, а оператору $A^k$ — матрица $A^k$. Вычислять матричный многочлен (в частности, степень матрицы) удобнее, когда матрица приведена к диагональному виду. Пусть $A^{*}=\operatorname{diag}(\lambda_1,\ldots,\lambda_n)$ — диагональная матрица, подобная $A$. Если $A=B A^{*}B^{-1}$, то для любого натурального $k$
-        $$A^k=B\cdot\operatorname{diag}(\lambda_1^k,\ldots,\lambda_n^k)\cdot B^{-1}.$$
-      </div>
+  <div class="pr-pane on" data-pane="var">
+    <div class="pr-bar">
+      <button class="pr-btn pr-main" id="prGen">Собрать вариант</button>
+      <button class="pr-btn" id="prPrint">Распечатать</button>
+      <span class="pr-hint" id="prHint">Пять вопросов теории из разных глав и пять задач в порядке демовариантов: операции с матрицами, определитель, обратная матрица, ранг, СЛАУ. Две-три задачи — повышенной трудности.</span>
     </div>
-
-
-    <div class="src-ref">Г. Н. Клюшников, «Линейные операторы»</div>
-  
+    <div id="prVar"></div>
   </div>
-</div>
 
-<!-- 68. Модель международной торговли (постановка задачи) -->
-<div class="q-card" data-q="68" data-text="модель международной торговли постановка задачи национальный доход доля закупки балансовое прибыль">
-  <div class="q-head" onclick="toggleCard(this)">
-    <span class="q-num">68</span>
-    <span class="q-title">Модель международной торговли (постановка задачи)</span>
-    <button class="q-toggle"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="6 9 12 15 18 9"/></svg></button>
+  <div class="pr-pane" data-pane="theory">
+    <p class="pr-hint" style="margin:0 0 1.1rem">Выберите главу — откроется список билетов с квизами. Квиз по одному билету — 15 вопросов: 5 базовых, 5 средних и 5 сложных, после ответа показывается разбор.</p>
+    <div class="pr-themes" id="prThemes"></div>
   </div>
-  <div class="q-body">
 
-
-    <div class="def-block">
-      <div class="section-tag">Постановка</div>
-      <div class="def-text">
-        Пусть есть $n$ стран, торгующих друг с другом; каждая страна может также закупать продукцию внутри себя. Обозначим $x_1,x_2,\ldots,x_n$ — национальные доходы стран, $a_{ij}$ — долю национального дохода $j$-й страны, которую она тратит на закупку товаров у $i$-й страны. Весь национальный доход каждой страны тратится на закупку товаров (внутри страны или за рубежом), поэтому
-        $$\sum_{i=1}^{n}a_{ij}=a_{1j}+a_{2j}+\dots+a_{nj}=1,\quad j=1,\ldots,n.$$
-        Вопрос: при каких национальных доходах $x_1,\ldots,x_n$ торговля <span class="em">сбалансирована</span> — каждая страна тратит на закупки ровно столько, сколько выручает от продаж (нет дефицита)?
-      </div>
-    </div>
-
-
-    <div class="src-ref">Кремер, с. 91–93</div>
-  
-  </div>
-</div>
-
-<!-- 69. Структурная матрица торговли (значение элементов, связь межд -->
-<div class="q-card" data-q="69" data-text="структурная матрица торговли элементы столбец строка балансовое уравнение доходов">
-  <div class="q-head" onclick="toggleCard(this)">
-    <span class="q-num">69</span>
-    <span class="q-title">Структурная матрица торговли (значение элементов, связь между элементами)</span>
-    <button class="q-toggle"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="6 9 12 15 18 9"/></svg></button>
-  </div>
-  <div class="q-body">
-
-
-    <div class="def-block">
-      <div class="section-tag">Значение элементов</div>
-      <div class="def-text">
-        Пусть $A=(a_{ij})_{n\times n}$ — <span class="term">структурная матрица торговли</span> между $n$ странами. Элемент $a_{ij}$ — доля национального дохода $j$-й страны, которая тратится на закупку товаров у $i$-й страны: если $x_j$ — доход страны $j$, то она тратит на товары из страны $i$ сумму $a_{ij}\cdot x_j$.
-      </div>
-    </div>
-
-    <div class="def-block">
-      <div class="section-tag">Связь между элементами</div>
-      <div class="def-text">
-        Основное балансовое условие: для каждой страны $j$ сумма всех долей расходов равна $1$ (весь доход тратится):
-        $$\sum_{i=1}^{n}a_{ij}=1,\quad j=1,\ldots,n,$$
-        то есть сумма элементов каждого столбца матрицы $A$ равна $1$.
-      </div>
-    </div>
-
-    <div class="def-block">
-      <div class="section-tag">Смысл строк и столбцов</div>
-      <div class="def-text">
-        <ul class="props">
-          <li><span class="em">Столбец $j$</span> показывает, как страна $j$ распределяет расходы между поставщиками (включая себя); $\sum_i a_{ij}=1$ означает, что она тратит весь доход;</li>
-          <li><span class="em">Строка $i$</span> показывает, как доход страны $i$ формируется за счёт продаж другим странам; $\sum_j a_{ij}x_j$ — общий доход страны $i$.</li>
-        </ul>
-      </div>
-    </div>
-
-    <div class="def-block">
-      <div class="section-tag">Балансовое уравнение доходов</div>
-      <div class="def-text">
-        Выручка страны $i$ от продаж всем странам (включая себя) равна $\sum_{j=1}^{n}a_{ij}x_j$ — это $i$-я компонента вектора $Ax$. Условие <span class="em">бездефицитности</span> требует, чтобы выручка каждой страны равнялась её доходу:
-        $$\sum_{j=1}^{n}a_{ij}x_j=x_i\quad(i=1,\ldots,n),\qquad\text{т.е.}\quad Ax=x.$$
-        Значит, вектор доходов $x=(x_1,\ldots,x_n)^T$ — <span class="em">собственный вектор</span> структурной матрицы $A$ при собственном значении $\lambda=1$ (оно всегда существует, поскольку сумма элементов каждого столбца $A$ равна $1$).
-      </div>
-    </div>
-
-
-    <div class="src-ref">Кремер, с. 91–93</div>
-  
-  </div>
-</div>
-
-<!-- 70. Условие бездефицитности торговли в модели международной торг -->
-<div class="q-card" data-q="70" data-text="условие бездефицитности торговли национальный доход равновесие Ax=x">
-  <div class="q-head" onclick="toggleCard(this)">
-    <span class="q-num">70</span>
-    <span class="q-title">Условие бездефицитности торговли в модели международной торговли</span>
-    <button class="q-toggle"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="6 9 12 15 18 9"/></svg></button>
-  </div>
-  <div class="q-body">
-
-
-    <div class="def-block">
-      <div class="section-tag">Условие</div>
-      <div class="def-text">
-        Для каждой страны $i$ выполняется
-        $$\sum_{j=1}^{n}a_{ij}x_j=x_i,$$
-        где $x_i$ — национальный доход страны $i$, $a_{ij}$ — доля дохода страны $j$, тратимая на товары страны $i$, а $\sum_{j=1}^{n}a_{ij}x_j$ — суммарный доход страны $i$ от всех стран (включая себя).
-      </div>
-    </div>
-
-    <div class="explain">
-      В матричной форме это $Ax=x$, или $(A-E)x=0$: вектор сбалансированных доходов — собственный вектор структурной матрицы $A$ при $\lambda=1$. Поскольку столбцы $A$ суммируются в $1$, число $\lambda=1$ заведомо является собственным значением, так что ненулевое решение существует; его и берут (с точностью до положительного множителя — общего масштаба доходов).
-    </div>
-
-
-    <div class="src-ref">Кремер, с. 91–93</div>
-  
-  </div>
-</div>
-
-<!-- 71. Модельная задача: нагретая пластинка -->
-<div class="q-card" data-q="71" data-text="нагретая пластинка модельная задача сетка граничные внутренние вершины среднее арифметическое температур">
-  <div class="q-head" onclick="toggleCard(this)">
-    <span class="q-num">71</span>
-    <span class="q-title">Модельная задача: нагретая пластинка</span>
-    <button class="q-toggle"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="6 9 12 15 18 9"/></svg></button>
-  </div>
-  <div class="q-body">
-
-    <div class="def-block">
-      <div class="def-text">
-        На пластинку нанесена квадратная сетка; её вершины делятся на <span class="em">граничные</span> (лежащие на контурах) и <span class="em">внутренние</span>. При любом нагревании или охлаждении температура в каждой внутренней вершине равна среднему арифметическому температур четырёх ближайших вершин. Если граничные температуры заданы, то относительно температур во внутренних вершинах возникает система линейных уравнений, а вопрос о существовании и единственности распределения температур — это вопрос о разрешимости и определённости этой линейной системы.
-      </div>
-    </div>
-    <div class="note">
-      Пример того, как линейные системы возникают вне алгебры. К экзаменационным вопросам не относится — см. вопрос 1 (идея линейности в математике).
-    </div>
-  
-  </div>
-</div>
-
-  </div>
-</section>
-
-<!-- PRACTICE PAGE — задачи с решениями; данные — tasks-sem1.js (собирается praxgen/build_tasks.py) -->
-<section class="topic-page praxhost" id="page-practice">
-  <div class="topic-header">
-    <div class="topic-eyebrow">Подготовка к экзамену · задачи с решениями</div>
-    <h1 class="topic-title">Практика</h1>
-  </div>
+  <div class="pr-pane praxhost" data-pane="tasks">
   <p class="prax-intro">
     Задачи по разделам курса и типам из «Списка задач к экзамену». У каждой задачи есть ход решения —
     план и ответ — и подробный разбор, где шаги открываются по одному. Сначала попробуйте решить сами.
@@ -7799,6 +7802,196 @@ html.arriving .backdrop,html.arriving .sidebar{
   <div class="prax-filters" id="praxLevels"></div>
   <p class="prax-count" id="praxCount"></p>
   <div class="questions-list" id="praxList"></div>
+  </div>
+
+  <script>
+  (function () {
+    /* главы — по номерам вопросов списка 2026/27 */
+    var CH = [
+      { k: 1, from: 1,  to: 9,  name: 'Введение. Глава I · Введение в алгебру' },
+      { k: 2, from: 10, to: 26, name: 'Глава II · Матрицы' },
+      { k: 3, from: 27, to: 36, name: 'Глава III · Определители' },
+      { k: 4, from: 37, to: 39, name: 'Глава IV · Векторные пространства' },
+      { k: 5, from: 40, to: 49, name: 'Глава V · Билинейные и квадратичные формы' },
+      { k: 6, from: 50, to: 59, name: 'Глава VI · Линейные операторы' },
+      { k: 7, from: 60, to: 66, name: 'Глава VII · Евклидовы пространства' }
+    ];
+    /* задачи 6–10 — как в демонстрационных вариантах (билеты №806 и №П43);
+       номера типов — по «Списку задач к экзамену» */
+    var SLOTS = [
+      { name: 'Операции с матрицами',  types: ['y4'] },
+      { name: 'Определитель',          types: ['y14'] },
+      { name: 'Обратная матрица',      types: ['y6', 'y7'] },
+      { name: 'Ранг матрицы',          types: ['y5'] },
+      { name: 'Системы линейных уравнений', types: ['y9', 'y11', 'y12', 'y8'] }
+    ];
+
+    var host = document.getElementById('page-prep');
+    function pane(name) {
+      host.querySelectorAll('.pr-card').forEach(function (n) { n.classList.toggle('on', n.dataset.pane === name); });
+      host.querySelectorAll('.pr-pane').forEach(function (n) { n.classList.toggle('on', n.dataset.pane === name); });
+      if (name === 'tasks' && typeof window.buildPractice === 'function') {
+        try { window.buildPractice(); } catch (e) {}
+      }
+      if (name === 'theory') loadThemes();
+    }
+    window.prepPane = pane;
+    host.addEventListener('click', function (e) {
+      var c = e.target.closest('.pr-card');
+      if (c) pane(c.dataset.pane);
+    });
+
+    function pick(a) { return a[Math.floor(Math.random() * a.length)]; }
+    function plural(n, one, few, many) {
+      var a = n % 10, b = n % 100;
+      if (a === 1 && b !== 11) return one;
+      if (a >= 2 && a <= 4 && (b < 10 || b >= 20)) return few;
+      return many;
+    }
+
+    function theoryPool() {
+      var pool = {};
+      if (typeof TOPICS === 'undefined') return pool;
+      TOPICS.forEach(function (tp) {
+        if (tp.extra) return;
+        (tp.questions || []).forEach(function (q) {
+          CH.forEach(function (c) {
+            if (q.n >= c.from && q.n <= c.to) (pool[c.k] = pool[c.k] || []).push(q);
+          });
+        });
+      });
+      return pool;
+    }
+
+    function build() {
+      var box = document.getElementById('prVar');
+      var TP = theoryPool();
+      var ready = typeof TASKS_SEM1 !== 'undefined';
+      var chapters = CH.filter(function (c) { return (TP[c.k] || []).length; });
+      if (!ready || chapters.length < 5) {
+        box.innerHTML = '<p class="pr-hint">База задач ещё загружается, попробуйте через мгновение.</p>';
+        return;
+      }
+      /* теория: пять разных глав, по порядку курса */
+      var cc = chapters.slice();
+      while (cc.length > 5) cc.splice(Math.floor(Math.random() * cc.length), 1);
+      var theory = cc.map(function (c) { return { c: c, q: pick(TP[c.k]) }; });
+
+      /* задачи: по одной на позицию; две-три повышенной трудности (уровень 3), остальные — уровни 1–2 */
+      function of(slot, hard) {
+        return TASKS_SEM1.filter(function (x) {
+          return slot.types.indexOf(x.type) >= 0 && (hard ? x.level === 3 : x.level < 3);
+        });
+      }
+      var wantHard = Math.random() < 0.5 ? 2 : 3;
+      var canHard = SLOTS.map(function (s, i) { return of(s, true).length ? i : -1; })
+                         .filter(function (i) { return i >= 0; });
+      var hard = {};
+      while (Object.keys(hard).length < wantHard && canHard.length) {
+        hard[canHard.splice(Math.floor(Math.random() * canHard.length), 1)[0]] = 1;
+      }
+      var tasks = SLOTS.map(function (s, i) {
+        var list = of(s, !!hard[i]);
+        if (!list.length) list = of(s, !hard[i]);
+        return { s: s, x: pick(list) };
+      });
+
+      var num = 'В' + (100 + Math.floor(Math.random() * 900));
+      var h = ['<div class="pr-var">'];
+      h.push('<h3>Вариант №' + num + '</h3>');
+      h.push('<p class="pr-sub">Линейная алгебра, 1-й семестр. Пять теоретических вопросов и пять задач.</p>');
+      h.push('<div class="pr-part">Теоретическая часть</div><ol class="pr-list">');
+      theory.forEach(function (o) {
+        h.push('<li>' + o.q.t + '<span class="pr-tag">' + o.c.name +
+               ' · <a data-open="' + o.q.n + '">вопрос ' + o.q.n + '</a></span></li>');
+      });
+      h.push('</ol><div class="pr-part">Задачи</div><ol class="pr-list pr-cont">');
+      tasks.forEach(function (o) {
+        h.push('<li>' + o.x.statement + '<span class="pr-tag">' + o.s.name + '</span></li>');
+      });
+      h.push('</ol></div>');
+      box.innerHTML = h.join('');
+      if (window.MathJax && window.MathJax.typesetPromise)
+        window.MathJax.typesetPromise([box]).catch(function () {});
+    }
+    /* ссылка «вопрос N» в варианте открывает карточку билета */
+    document.getElementById('prVar').addEventListener('click', function (e) {
+      var a = e.target.closest('a[data-open]');
+      if (a && typeof window.openTicket === 'function') window.openTicket(a.getAttribute('data-open'));
+    });
+
+    /* «Теория»: квизы по главам; база квизов (~1,5 МБ) грузится только здесь */
+    var themesDone = false;
+    function loadThemes() {
+      var box = document.getElementById('prThemes');
+      if (!box || themesDone) return;
+      if (typeof THEME_NAMES === 'undefined') {
+        box.innerHTML = '<div class="pr-theme pr-skel"><b>Загружаем вопросы…</b>' +
+          '<span>База весит около полутора мегабайт, это занимает пару секунд</span></div>';
+        if (typeof window.loadQuizBase === 'function') window.loadQuizBase().then(drawThemes);
+        return;
+      }
+      drawThemes();
+    }
+    function drawThemes() {
+      var box = document.getElementById('prThemes');
+      if (!box || typeof THEME_NAMES === 'undefined') return;
+      var nt = {}, nq = {};
+      if (typeof TICKET_THEME !== 'undefined') {
+        Object.keys(TICKET_THEME).forEach(function (n) {
+          var k = TICKET_THEME[n];
+          nt[k] = (nt[k] || 0) + 1;
+          if (typeof TICKET_QUIZ !== 'undefined' && TICKET_QUIZ[n]) nq[k] = (nq[k] || 0) + TICKET_QUIZ[n].length;
+        });
+      }
+      var h = [];
+      Object.keys(THEME_NAMES).forEach(function (k) {
+        var t = nt[k] || 0, q = nq[k] || 0;
+        h.push('<button class="pr-theme" data-theme="' + k + '"><b>' + THEME_NAMES[k] + '</b><span>' +
+               (t ? t + ' ' + plural(t, 'билет', 'билета', 'билетов') + ' · ' + q + ' ' + plural(q, 'вопрос', 'вопроса', 'вопросов')
+                  : 'вопросы курса') + '</span></button>');
+      });
+      box.innerHTML = h.join('');
+      themesDone = true;
+    }
+    document.addEventListener('click', function (e) {
+      var b = e.target.closest('#prThemes .pr-theme');
+      if (!b || b.classList.contains('pr-skel')) return;
+      var k = Number(b.dataset.theme);
+      window.loadQuizBase().then(function () {
+        try { QState.theme = k; } catch (err) {}
+        if (typeof openQuizMenu === 'function') openQuizMenu();
+      });
+    });
+
+    document.getElementById('prGen').addEventListener('click', build);
+    document.getElementById('prPrint').addEventListener('click', function () {
+      var box = document.getElementById('prVar');
+      /* если вариант ещё не собран — соберём и дадим MathJax отрисовать формулы */
+      if (!box || !box.innerHTML.trim() || box.querySelector('.pr-hint')) {
+        build();
+        setTimeout(function () { window.print(); }, 500);
+        return;
+      }
+      window.print();
+    });
+
+    window.buildPrep = function () {
+      var box = document.getElementById('prVar');
+      if (box && box.innerHTML.trim() && !box.querySelector('.pr-hint')) return;   /* вариант уже собран */
+      if (typeof window.loadTasksBase === 'function') window.loadTasksBase().then(build);
+      else build();
+    };
+  })();
+  </script>
+</section>
+
+<!-- PRACTICE PAGE — задачи с решениями; данные — tasks-sem1.js (собирается praxgen/build_tasks.py) -->
+<section class="topic-page praxhost" id="page-practice">
+  <div class="topic-header">
+    <div class="topic-eyebrow">Подготовка к экзамену · задачи с решениями</div>
+    <h1 class="topic-title">Практика</h1>
+  </div>
   <style>
   .praxhost .prax-filters{display:flex;flex-wrap:wrap;gap:8px;margin:1.2rem 0 1.6rem}
   .praxhost .prax-chip{padding:6px 13px;border:1px solid var(--border);border-radius:999px;
@@ -7846,9 +8039,9 @@ html.arriving .backdrop,html.arriving .sidebar{
   .praxhost .prax-type-t{font-size:1.01rem;font-weight:600;color:var(--ink)}
   .praxhost .prax-type-c{margin-left:auto;font-size:.78rem;color:var(--ink-mute);white-space:nowrap}
   .praxhost .prax-mk{flex-shrink:0;font-size:.82rem;line-height:1;margin-right:.1rem}
-  #page-practice .pm-exam{color:var(--ruby)}
-  #page-practice .pm-list{color:var(--accent)}
-  #page-practice .pm-book{color:var(--ink-mute)}
+  #page-prep .pm-exam, #page-practice .pm-exam{color:var(--ruby)}
+  #page-prep .pm-list, #page-practice .pm-list{color:var(--accent)}
+  #page-prep .pm-book, #page-practice .pm-book{color:var(--ink-mute)}
   .praxhost .prax-srcnote{margin:1.1rem 0 0;padding:.7rem .95rem;border:1px solid var(--border-soft);
     border-radius:7px;font-size:.83rem;color:var(--ink-mute);line-height:1.5}
   .praxhost .prax-empty{color:var(--ink-mute);padding:2rem 0;text-align:center}
@@ -8151,20 +8344,16 @@ html.arriving .backdrop,html.arriving .sidebar{
 </main>
 
 <!-- ========== TAB BAR ==========
-     «Билеты» и «Квизы» рабочие (квизы — из quiz-sem1.js, в меню видны только готовые билеты).
-     «Практика» — задачи с решениями из tasks-sem1.js; «База» ведёт на экран «В разработке» (#page-soon). -->
+     «Подготовка» — конструктор варианта, квизы по главам (quiz-sem1.js) и задачи с решениями (tasks-sem1.js);
+     квиз по билету — кнопкой на экране билета; «База» ведёт на экран «В разработке» (#page-soon). -->
 <nav class="tabbar" id="tabbar" aria-label="Навигация">
   <button class="tab" data-tab="start" onclick="showScreen('start')">
     <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round"><line x1="8" y1="6" x2="21" y2="6"/><line x1="8" y1="12" x2="21" y2="12"/><line x1="8" y1="18" x2="21" y2="18"/><line x1="3" y1="6" x2="3.01" y2="6"/><line x1="3" y1="12" x2="3.01" y2="12"/><line x1="3" y1="18" x2="3.01" y2="18"/></svg>
     <span>Билеты</span>
   </button>
-  <button class="tab" data-tab="quiz" onclick="openQuizMenu()">
-    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9.5"/><path d="M9.2 9.1a2.9 2.9 0 1 1 4.1 2.7c-.8.4-1.3 1.1-1.3 2v.3"/><line x1="12" y1="17.6" x2="12" y2="17.61"/></svg>
-    <span>Квизы</span>
-  </button>
-  <button class="tab" data-tab="practice" onclick="showScreen('practice')">
-    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round"><path d="M12 20h9"/><path d="M16.5 3.5a2.12 2.12 0 0 1 3 3L7 19l-4 1 1-4 12.5-12.5z"/></svg>
-    <span>Практика</span>
+  <button class="tab" data-tab="prep" onclick="showScreen('prep')">
+    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M22 10v6M2 10l10-5 10 5-10 5z"/><path d="M6 12v5c3 3 9 3 12 0v-5"/></svg>
+    <span>Подготовка</span>
   </button>
   <button class="tab" data-tab="demo" onclick="showScreen('demo')">
     <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/><line x1="9" y1="13" x2="15" y2="13"/><line x1="9" y1="17" x2="13" y2="17"/></svg>
@@ -8177,7 +8366,7 @@ html.arriving .backdrop,html.arriving .sidebar{
 </nav>
 
 <footer>
-  MoziHelper · справочник по линейной алгебре · 1-й семестр · 66 вопросов
+  MoziHelper · справочник по линейной алгебре · 1-й семестр · 66 вопросов + практика
   <div class="footer-note">Сайт находится в разработке и будет дорабатываться со временем.</div>
 </footer>
 
@@ -8362,19 +8551,6 @@ const TOPICS = [
       { n: 64, t: "Проекция вектора на подпространство. Ортогональное дополнение к вектору и к подпространству" },
       { n: 65, t: "Процесс ортогонализации Грама–Шмидта" },
       { n: 66, t: "Разложение пространства в прямую сумму ортогональных подпространств. Ортогональная проекция и ортогональная составляющая. Алгоритм нахождения ортогональной проекции и ортогональной составляющей" },
-    ]
-  },
-  {
-    id: "s17",
-    title: "Дополнительный материал",
-    subtitle: "Не входит в список вопросов",
-    extra: true,
-    questions: [
-      { n: 67, t: "Вычисление матричных многочленов приведением матрицы к диагональному виду" },
-      { n: 68, t: "Модель международной торговли (постановка задачи)" },
-      { n: 69, t: "Структурная матрица торговли (значение элементов, связь между элементами)" },
-      { n: 70, t: "Условие бездефицитности торговли в модели международной торговли" },
-      { n: 71, t: "Модельная задача: нагретая пластинка" },
     ]
   },
 ];
@@ -9335,167 +9511,6 @@ function buildBasics() {
 })();
 </script>
 
-<script id="ra79-script">
-(function(){
-var card=document.querySelector('.q-card[data-q="79"]');
-if(!card)return;
-var cv=card.querySelector('#ra79-cv');if(!cv)return;
-var ctx=cv.getContext("2d");
-var C={blue:"#1877f2",slate:"#444950",axis:"#cdd0d5",lab:"#8a8d91"};
-var Wd=680,Ht=430;
-function fit(){var w=cv.clientWidth||640,dpr=Math.min(3,window.devicePixelRatio||1);
-  cv.width=Math.round(w*dpr);cv.height=Math.round(w*Ht/Wd*dpr);var k=w*dpr/Wd;ctx.setTransform(k,0,0,k,0,0);}
-var eC=function(t){return t<.5?4*t*t*t:1-Math.pow(-2*t+2,3)/2;};
-var eQ=function(t){return t<.5?8*t*t*t*t:1-Math.pow(-2*t+2,4)/2;};
-var sm=function(t,a,b){var x=(t-a)/(b-a);return x<0?0:x>1?1:x;};
-var lp=function(p,q,t){return p+(q-p)*t;};
-function hxa(h,a){var n=parseInt(h.slice(1),16);return "rgba("+((n>>16)&255)+","+((n>>8)&255)+","+(n&255)+","+(a==null?1:a)+")";}
-function L(x1,y1,x2,y2,c,w,a){ctx.strokeStyle=hxa(c,a);ctx.lineWidth=w||1;ctx.beginPath();ctx.moveTo(x1,y1);ctx.lineTo(x2,y2);ctx.stroke();}
-function PL(p,c,w,a,cl,f,fa){ctx.beginPath();for(var i=0;i<p.length;i++)i?ctx.lineTo(p[i][0],p[i][1]):ctx.moveTo(p[i][0],p[i][1]);if(cl)ctx.closePath();
-  if(f){ctx.fillStyle=hxa(f,fa);ctx.fill();}if(c){ctx.strokeStyle=hxa(c,a);ctx.lineWidth=w||1;ctx.lineJoin="round";ctx.lineCap="round";ctx.stroke();}}
-function DOT(x,y,r,c,a){ctx.fillStyle=hxa(c,a);ctx.beginPath();ctx.arc(x,y,r,0,6.2832);ctx.fill();}
-function TX(s,x,y,c,sz,al,a){ctx.fillStyle=hxa(c,a);ctx.font="600 "+(sz||11)+"px -apple-system,system-ui,'Segoe UI',sans-serif";ctx.textAlign=al||"left";ctx.textBaseline="alphabetic";ctx.fillText(s,x,y);}
-var A=3.0,eps=0.60,cx=340,cy=205,S=42;
-var c=eps*A,b=A*Math.sqrt(1-eps*eps),kk=Math.sqrt(1-eps*eps);
-var e1=[1,0,0],hA=2.7,hB=2.0,Rb=3.3,B3=33*Math.PI/180,E23=[0,Math.cos(B3),Math.sin(B3)];
-var ax0=20*Math.PI/180,ay0=-24*Math.PI/180;
-function Ry(p,t){var co=Math.cos(t),s=Math.sin(t);return[p[0]*co+p[2]*s,p[1],-p[0]*s+p[2]*co];}
-function Rx(p,t){var co=Math.cos(t),s=Math.sin(t);return[p[0],p[1]*co-p[2]*s,p[1]*s+p[2]*co];}
-function PR(p,ax,ay){return Rx(Ry(p,ay),ax);}
-function scr(p){return[cx+S*p[0],cy-S*p[1]];}
-var ELL=[];(function(){for(var j=0;j<=200;j++){var w=j/200*6.2832;ELL.push([cx+A*Math.cos(w)*S,cy-b*Math.sin(w)*S]);}})();
-function ellipse2d(){PL(ELL,C.blue,2.8,1,true);}
-function cone(ax,ay,al){
-  if(al<=0.02)return;
-  var n=84,base=[];for(var i=0;i<n;i++){var ph=i/n*6.2832;base.push(scr(PR([Rb*Math.cos(ph),-hB,Rb*Math.sin(ph)],ax,ay)));}
-  var apex=scr(PR([0,hA,0],ax,ay));
-  var minA=Infinity,maxA=-Infinity,minI=0,maxI=0;
-  for(var i=0;i<n;i++){var ang=Math.atan2(base[i][0]-apex[0],base[i][1]-apex[1]);
-    if(ang<minA){minA=ang;minI=i;}if(ang>maxA){maxA=ang;maxI=i;}}
-  function arc(a2,b2){var o=[],i=a2;while(true){o.push(base[i]);if(i===b2)break;i=(i+1)%n;}return o;}
-  var arcA=arc(minI,maxI),arcB=arc(maxI,minI);
-  function avgY(p){var s=0;for(var i=0;i<p.length;i++)s+=p[i][1];return s/p.length;}
-  var front=avgY(arcA)>avgY(arcB)?arcA:arcB,back=front===arcA?arcB:arcA;
-  PL([apex].concat(front),null,0,0,true,C.blue,al*0.06);
-  PL(back,C.blue,1.1,al*0.32);
-  PL(front,C.blue,2,al*0.95);
-  L(apex[0],apex[1],base[minI][0],base[minI][1],C.blue,2,al*0.95);
-  L(apex[0],apex[1],base[maxI][0],base[maxI][1],C.blue,2,al*0.95);
-}
-function planeFix(ax,ay,al){
-  if(al<=0.02)return;var W1=2.0,W2=1.55;
-  var co=[[W1,W2],[-W1,W2],[-W1,-W2],[W1,-W2]].map(function(w){var P=[w[0]*e1[0]+w[1]*E23[0],w[0]*e1[1]+w[1]*E23[1],w[0]*e1[2]+w[1]*E23[2]];return scr(PR(P,ax,ay));});
-  PL(co,C.blue,1,al*0.4,true,C.blue,al*0.05);
-}
-function sectionFix(ax,ay,aD,bD,frac,fillA,w){
-  var N=120,m=Math.max(2,Math.round(N*frac)),pts=[];
-  for(var i=0;i<=m;i++){var th=i/N*6.2832;
-    var P=[aD*Math.cos(th)*e1[0]+bD*Math.sin(th)*E23[0],aD*Math.cos(th)*e1[1]+bD*Math.sin(th)*E23[1],aD*Math.cos(th)*e1[2]+bD*Math.sin(th)*E23[2]];
-    pts.push(scr(PR(P,ax,ay)));}
-  if(frac>=0.999&&fillA>0)PL(pts,null,0,0,true,C.blue,fillA);
-  PL(pts,C.blue,w,1,frac>=0.999);
-}
-function axesGrow(g){L(cx-300*g,cy,cx+300*g,cy,C.axis,1.5);L(cx,cy-150*g,cx,cy+150*g,C.axis,1.5);
-  if(g>0.6){TX("x",cx+296,cy-7,C.lab,11,"end");TX("y",cx+7,cy-142,C.lab,11);TX("O",cx-13,cy+14,C.lab,11);}}
-function foci(coord,a){[[-c,"F\u2081",-1],[c,"F\u2082",1]].forEach(function(f){var px=cx+f[0]*S;DOT(px,cy,4,C.slate,a);TX(f[1]+(coord?(f[2]<0?" (\u2212c,0)":" (c,0)"):""),px,cy+18,C.slate,11,"center",a);});}
-function drawM(op){var th=0.9,F1x=cx-c*S,F2x=cx+c*S,mx=cx+A*Math.cos(th)*S,my=cy-b*Math.sin(th)*S;
-  L(F1x,cy,mx,my,C.slate,1.7,op);L(F2x,cy,mx,my,C.slate,1.7,op);DOT(mx,my,4,C.slate,op);
-  TX("r\u2081",(F1x+mx)/2-2,(cy+my)/2-4,C.slate,12,"right",op);TX("r\u2082",(F2x+mx)/2+2,(cy+my)/2-12,C.slate,12,"left",op);
-  TX("M(x,y)",mx+6,my-5,C.slate,11,"left",op);}
-function baseR2(){ellipse2d();axesGrow(1);foci(true,1);drawM(1);}
-function note(s,col){TX(s,18,Ht-16,col,12.5,"left",1);}
-function piLabel(al){var pn=scr(PR([2.0*e1[0]+1.55*E23[0],2.0*e1[1]+1.55*E23[1],2.0*e1[2]+1.55*E23[2]],ax0,ay0));TX("\u03c0",pn[0]+6,pn[1],C.blue,13,"left",al);}
-function figDraw(s,t){
-  ctx.clearRect(0,0,Wd,Ht);
-  if(s===0){cone(ax0,ay0,1);planeFix(ax0,ay0,1);sectionFix(ax0,ay0,1.4,1.4*kk,sm(t,.05,.95),sm(t,.6,1)*0.18,3);piLabel(1);}
-  else if(s===1||s===2){cone(ax0,ay0,1);planeFix(ax0,ay0,1);sectionFix(ax0,ay0,1.4,1.4*kk,1,0.18,3);piLabel(1);}
-  else if(s===3){
-    if(t<0.18){var f=1-eC(t/0.18);cone(ax0,ay0,f);planeFix(ax0,ay0,f);sectionFix(ax0,ay0,1.4,1.4*kk,1,0.18,3);if(f>0.1)piLabel(f);}
-    else if(t<0.42){var u=(t-0.18)/0.24,rot=eQ(u),ax=lp(ax0,-B3,rot),ay=lp(ay0,0,rot);sectionFix(ax,ay,lp(1.4,A,rot),lp(1.4*kk,b,rot),1,0.15,3.2);}
-    else if(t<0.58){var u=(t-0.42)/0.16;ellipse2d();axesGrow(eC(u));}
-    else if(t<0.74){var u=(t-0.58)/0.16;ellipse2d();axesGrow(1);foci(true,eC(u));}
-    else{var u=(t-0.74)/0.26;ellipse2d();axesGrow(1);foci(true,1);drawM(eC(u));}
-  }
-  else if(s===4){baseR2();}
-  else if(s===5){baseR2();note("r\u2082 = a \u2212 \u03b5x",C.slate);}
-  else if(s===6){baseR2();}
-  else if(s===7){baseR2();}
-  else if(s===8){baseR2();var tt=eC(t);L(cx,cy,cx,cy-b*S*tt,C.slate,2);if(tt>0.45){TX("b",cx+8,cy-b*S+14,C.slate,12);DOT(cx,cy-b*S,3,C.slate);}if(tt>0.5)note("a\u00b2 \u2212 c\u00b2 = b\u00b2",C.slate);}
-  else if(s===9){baseR2();var tt=eC(t);L(cx,cy,cx,cy-b*S,C.slate,2);L(cx,cy,cx+A*S*tt,cy,C.slate,2);
-    TX("b",cx+8,cy-b*S+14,C.slate,12);if(tt>0.4)TX("a",cx+A*S-12,cy-6,C.slate,12);
-    DOT(cx+A*S,cy,3,C.slate,tt);DOT(cx-A*S,cy,3,C.slate,tt);DOT(cx,cy-b*S,3,C.slate);DOT(cx,cy+b*S,3,C.slate,tt);
-    if(tt>0.6)TX("x\u00b2/a\u00b2 + y\u00b2/b\u00b2 = 1",cx,cy+b*S+32,C.blue,15,"center",sm(tt,0.6,1));}
-}
-var INK="#1c1e21",BLUE="#1877f2";
-function readColors(){var cs=getComputedStyle(document.documentElement);function v(n){return (cs.getPropertyValue(n)||"").trim();}C.blue=v("--ruby")||C.blue;C.slate=v("--ink-soft")||C.slate;C.axis=v("--ink-mute")||C.axis;C.lab=v("--ink-mute")||C.lab;INK=v("--ink")||INK;BLUE=v("--ruby")||BLUE;}
-var lines=[],durs=[],ri=0,lt=0,running=false,started=false,inited=false,raf=null,t0=0,lastRi=-1,lastFig="x",hotK=0;
-var ANIM={0:1,3:1,8:1,9:1};
-var STEPDUR={0:3600,1:2200,2:1600,3:5600,4:2000,5:2100,6:1900,7:1800,8:2100,9:2200};
-function lstep(i){return lines[i]&&lines[i].hasAttribute("data-step")?+lines[i].getAttribute("data-step"):-1;}
-function wrapLine(ln){var units=[],kids=[].slice.call(ln.childNodes),frag=document.createDocumentFragment();
-  kids.forEach(function(node){
-    if(node.nodeType===3){var t=node.nodeValue;for(var i=0;i<t.length;i++){var s=document.createElement("span");s.className="ra-u";s.textContent=t[i];frag.appendChild(s);units.push(s);}}
-    else if(node.nodeType===1){node.classList.add("ra-u");frag.appendChild(node);units.push(node);}});
-  ln.innerHTML="";ln.appendChild(frag);ln._units=units;}
-function figState(){var s=lstep(ri);if(s>=0)return{s:s,t:lt};for(var i=ri-1;i>=0;i--){var ss=lstep(i);if(ss>=0)return{s:ss,t:1};}return{s:0,t:0};}
-function setStates(){for(var i=0;i<lines.length;i++){var ln=lines[i];ln.classList.remove("ra-dim","ra-hot");
-    if(!started){if(ln._units)for(var u=0;u<ln._units.length;u++)ln._units[u].style.color="";continue;}
-    if(i<ri){if(ln._units)for(var ua=0;ua<ln._units.length;ua++)ln._units[ua].style.color="";}
-    else if(i>ri){ln.classList.add("ra-dim");if(ln._units)for(var ub=0;ub<ln._units.length;ub++)ln._units[ub].style.color="";}
-    else{ln.classList.add("ra-hot");if(ln._units)for(var uc=0;uc<ln._units.length;uc++)ln._units[uc].style.color=INK;}}
-  hotK=0;fillHot();}
-function fillHot(){if(!started)return;var hl=lines[ri];if(!hl||!hl._units)return;var N=hl._units.length,k=Math.round(lt*N);
-  if(k>hotK){for(var i=hotK;i<k;i++)hl._units[i].style.color=BLUE;}else if(k<hotK){for(var i=k;i<hotK;i++)hl._units[i].style.color=INK;}hotK=k;}
-function paint(force){
-  if(!inited){if(cv.clientWidth>0)figDraw(0,0);return;}
-  if(force||ri!==lastRi){setStates();lastRi=ri;}else{fillHot();}
-  var f=figState();if(force||f.s!==lastFig||ANIM[f.s]){figDraw(f.s,f.t);lastFig=f.s;}
-  var pr=card.querySelector("#ra79-prog");if(pr)pr.style.width=((ri+lt)/Math.max(1,lines.length)*100).toFixed(1)+"%";
-  var ph=card.querySelector(".ra-phase");if(started&&ph)ph.textContent="строка "+(ri+1)+" / "+lines.length;
-}
-function intoView(){var sc=card.querySelector(".ra-scroll");if(sc&&lines[ri]){var lr=lines[ri].getBoundingClientRect(),sr=sc.getBoundingClientRect();var rel=lr.top-sr.top+sc.scrollTop;sc.scrollTo({top:Math.max(0,rel-sr.height*0.4),behavior:"smooth"});return;}var r=lines[ri].getBoundingClientRect();if(r.top<70||r.bottom>window.innerHeight-40)lines[ri].scrollIntoView({behavior:"smooth",block:"center"});}
-function frame(ts){if(!running)return;lt=Math.min(1,(ts-t0)/durs[ri]);paint(false);
-  if(lt>=1){if(ri<lines.length-1){ri++;lt=0;t0=ts;intoView();paint(false);raf=requestAnimationFrame(frame);return;}running=false;setBtn();return;}raf=requestAnimationFrame(frame);}
-function run(){started=true;running=true;t0=performance.now()-lt*durs[ri];setBtn();paint(true);raf=requestAnimationFrame(frame);}
-function halt(){running=false;if(raf)cancelAnimationFrame(raf);setBtn();}
-function setBtn(){var btn=card.querySelector(".ra-start");if(!btn)return;var el=btn.querySelector(".ra-starttx");var ic=btn.querySelector("svg.ra-ico");if(running){if(el)el.textContent="Пауза";if(ic)ic.innerHTML='<rect x="3.6" y="2.4" width="3.5" height="11.2" rx="0.8"></rect><rect x="8.9" y="2.4" width="3.5" height="11.2" rx="0.8"></rect>';}else{if(el)el.textContent=(started?(ri===lines.length-1&&lt>=1?"Сначала":"Продолжить"):"Старт");if(ic)ic.innerHTML='<path d="M4 3l9 5-9 5z"></path>';}}
-var bStart=card.querySelector(".ra-start");
-bStart.onclick=function(){if(!inited)return;if(running){halt();}else{if(ri===lines.length-1&&lt>=1){ri=0;lt=0;}run();}};
-card.querySelector(".ra-replay").onclick=function(){if(!inited)return;halt();ri=0;lt=0;var _s=card.querySelector(".ra-scroll");if(_s)_s.scrollTo({top:0,behavior:"smooth"});started=true;run();};
-card.querySelector(".ra-next").onclick=function(){if(!inited)return;halt();started=true;ri=nextKey();lt=1;intoView();paint(true);setBtn();};
-card.querySelector(".ra-prev").onclick=function(){if(!inited)return;halt();started=true;ri=prevKey();lt=1;intoView();paint(true);setBtn();};
-var _soB=document.createElement("canvas");_soB.width=168;_soB.height=106;var _scB=_soB.getContext("2d");
-function sigOf(){try{_scB.clearRect(0,0,168,106);_scB.drawImage(cv,0,0,168,106);var d=_scB.getImageData(0,0,168,106).data,a=0;for(var i=0;i<d.length;i+=4){a=(a*131+d[i]*7+d[i+1]*13+d[i+2]*17+d[i+3]*5)>>>0;}return a;}catch(e){return -1;}}
-var keyLines=[];
-function computeKeySteps(){keyLines=[];if(!lines.length)return;var prev=null;for(var i=0;i<lines.length;i++){var s=lstep(i);if(s<0)continue;figDraw(s,1);var sg=sigOf();if(prev===null||sg!==prev)keyLines.push(i);prev=sg;}if(keyLines.length===0||keyLines[keyLines.length-1]!==lines.length-1)keyLines.push(lines.length-1);}
-function nextKey(){if(!keyLines.length)return Math.min(lines.length-1,ri+1);for(var k=0;k<keyLines.length;k++)if(keyLines[k]>ri)return keyLines[k];return ri;}
-function prevKey(){if(!keyLines.length)return Math.max(0,ri-1);for(var k=keyLines.length-1;k>=0;k--)if(keyLines[k]<ri)return keyLines[k];return ri;}
-function initRA(){
-  if(inited)return;inited=true;readColors();
-  lines=[].slice.call(card.querySelectorAll(".ra-ln"));
-  durs=lines.map(function(ln,i){var s=lstep(i);return s>=0?STEPDUR[s]:Math.max(1300,500+ln.textContent.length*15);});
-  lines.forEach(wrapLine);
-  bStart.disabled=false;
-  var ph=card.querySelector(".ra-phase");if(ph)ph.textContent="нажмите «Старт»";
-  fit();computeKeySteps();paint(true);
-}
-readColors();
-function onTheme(){readColors();if(inited){paint(true);}else if(cv.clientWidth>0){figDraw(0,0);}}
-new MutationObserver(onTheme).observe(document.documentElement,{attributes:true,attributeFilter:["data-theme"]});
-var openedAt=0;
-function tryInit(){
-  if(inited)return;
-  if(!card.classList.contains("open"))return;
-  if(card.querySelector(".ra-ln mjx-container")){setTimeout(initRA,300);return;}   // формулы отрендерены сайтом
-  if(openedAt&&Date.now()-openedAt>6000){initRA();return;}            // фолбэк
-  setTimeout(tryInit,100);
-}
-new MutationObserver(function(){if(card.classList.contains("open")&&!inited){if(!openedAt)openedAt=Date.now();setTimeout(tryInit,80);}}).observe(card,{attributes:true,attributeFilter:["class"]});
-if(card.classList.contains("open")){openedAt=Date.now();setTimeout(tryInit,80);}
-if(window.ResizeObserver){new ResizeObserver(function(){if(cv.clientWidth>0){fit();paint(true);}}).observe(cv);}
-else{window.addEventListener("resize",function(){if(cv.clientWidth>0){fit();paint(true);}});}
-})();
-</script>
 <script>
 (function(){
   function padTop(){ var tb=document.querySelector('.topbar'); if(tb) document.body.style.paddingTop=tb.offsetHeight+'px'; }
@@ -9614,7 +9629,6 @@ if ('serviceWorker' in navigator) {
     });
     if (typeof TOPICS !== 'undefined') TOPICS.forEach(function(tp){
       var qs = tp.questions || [], k = 0;
-      if (tp.extra) return;
       qs.forEach(function(q){ if (p[q.n] === 'know') k++; });
       var head = document.querySelector('#ticketList .tl-group-head[data-group="' + tp.id + '"]');
       if (!head) return;
@@ -9624,7 +9638,6 @@ if ('serviceWorker' in navigator) {
       if (meta) meta.textContent = k + ' / ' + qs.length;
     });
     var a = document.getElementById('cntAll'), td = document.getElementById('cntTodo');
-    /* дополнительный материал (n > 66) в счётчики экзамена не входит */
     var exam = TK.filter(function(t){ return t.n <= 66; }).length;
     if (a) a.textContent = exam;
     if (td) td.textContent = Math.max(0, exam - know);
@@ -9804,7 +9817,7 @@ if ('serviceWorker' in navigator) {
     openN = n;
 
     document.getElementById('tkNum').textContent = pad(n);
-    document.getElementById('tkOf').textContent = (Number(n) > 66) ? 'доп. материал' : 'из 66';
+    document.getElementById('tkOf').textContent = 'из 66';
     document.getElementById('tkEyebrow').textContent =
       (e.topicSub ? e.topicSub + ' · ' : '') + e.topicTitle;
     document.getElementById('tkTitle').innerHTML = e.t;
@@ -9837,6 +9850,13 @@ if ('serviceWorker' in navigator) {
     window.openTicket(TK[i].n);
   };
 
+  /* ───── квиз по открытому билету (база квизов подгружается обёрткой loadQuizBase) ───── */
+  window.quizForCurrentTicket = function(){
+    var n = openN;
+    if (n == null || typeof TICKET_QUIZ === 'undefined' || !TICKET_QUIZ[n]) return;
+    if (typeof dqStartTicket === 'function') dqStartTicket(n);
+  };
+
   /* ───── «продолжить с места» ───── */
   function remember(n, title){
     var plain = String(title || '').replace(/<[^>]*>/g, '').replace(/\$[^$]*\$/g, '…');
@@ -9854,7 +9874,7 @@ if ('serviceWorker' in navigator) {
     try {
       var d = JSON.parse(localStorage.getItem('la_last_66') || 'null');
       var m = d && d.href && String(d.href).match(/algebra-sem1\.html#b(\d+)/);
-      if (!m || !d.title) { btn.classList.remove('on'); return; }
+      if (!m || !d.title || TKI[Number(m[1])] == null) { btn.classList.remove('on'); return; }
       document.getElementById('tlResumeTitle').textContent = d.title;
       btn.setAttribute('data-n', m[1]);
       btn.classList.add('on');
@@ -9868,6 +9888,7 @@ if ('serviceWorker' in navigator) {
 
   /* ───── переключение экранов ───── */
   function showScreen(id){
+    if (id === 'practice') { showScreen('prep'); if (window.prepPane) window.prepPane('tasks'); return; }
     if (id !== 'ticket') putCardBack();
     document.querySelectorAll('.topic-page').forEach(function(p){
       p.classList.remove('active');
@@ -9875,11 +9896,11 @@ if ('serviceWorker' in navigator) {
     });
     var t = document.getElementById('page-' + id);
     if (t) { t.classList.add('active'); t.style.display = 'block'; }
-    if (id === 'practice' && typeof window.buildPractice === 'function') { try { window.buildPractice(); } catch(e) {} }
+    if (id === 'prep' && typeof window.buildPrep === 'function') { try { window.buildPrep(); } catch(e) {} }
     window.scrollTo({ top: 0, behavior: 'instant' });
     syncChrome(id);
     /* практика типсетит сама: шапки сразу, тела — при открытии */
-    if (id !== 'ticket' && id !== 'practice' && t && window.MathJax && window.MathJax.typesetPromise) {
+    if (id !== 'ticket' && id !== 'prep' && t && window.MathJax && window.MathJax.typesetPromise) {
       setTimeout(function(){ window.MathJax.typesetPromise([t]).catch(function(){}); }, 50);
     }
   }
@@ -9896,7 +9917,7 @@ if ('serviceWorker' in navigator) {
 
   /* темы больше не отдельные экраны — ведём в список к нужной группе */
   window.showTopic = function(id){
-    if (id === 'start' || id === 'ticket' || id === 'soon') { showScreen(id); return; }
+    if (['start', 'ticket', 'soon', 'prep', 'quiz', 'demo', 'practice'].indexOf(id) >= 0) { showScreen(id); return; }
     showScreen('start');
     var g = document.querySelector('#ticketList .tl-group-head[data-group="' + id + '"]');
     if (!g) return;
@@ -9913,7 +9934,7 @@ if ('serviceWorker' in navigator) {
     if (lab) lab.textContent = (id === 'start') ? 'Семестры' : 'Билеты';
     document.querySelectorAll('.tab').forEach(function(b){
       var tb = b.getAttribute('data-tab');
-      b.classList.toggle('on', tb === id || (id === 'ticket' && tb === 'start'));
+      b.classList.toggle('on', tb === id || (id === 'ticket' && tb === 'start') || (id === 'quiz' && tb === 'prep'));
     });
     var bar = document.getElementById('tabbar');
     if (bar) bar.classList.remove('hide');
