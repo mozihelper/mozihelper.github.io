@@ -2780,6 +2780,13 @@ html.arriving .topic-header, html.arriving .q-card { opacity: 1; }
 <meta name="apple-mobile-web-app-title" content="MoziHelper">
 <link rel="apple-touch-icon" href="apple-touch-icon.png">
 <link rel="icon" href="icon-192.png" type="image/png">
+<style id="mh-proof">
+/* доказательство раскрывается сразу (дек. 2026): без поочерёдного вступления шагов,
+   прорисовки линейки и плавной высоты */
+html body .derivation .deriv-body { transition: none !important; }
+html body .derivation::before { transition: none !important; }
+html body .derivation.lit .deriv-body > *, html body .derivation.lit .def-text > * { animation: none !important; }
+</style>
 </head>
 <body>
 <!-- ========== TOPBAR: одна на весь файл, меняет контекст ========== -->
@@ -11367,7 +11374,15 @@ else{window.addEventListener("resize",function(){if(cv.clientWidth>0){fit();pain
     if (!d) return;
     var body = d.querySelector('.deriv-body');
     if (!body) return;
-    if (calm()) { decorateProof(d, body); d.classList.toggle('collapsed'); return; }
+    /* раскрытие без анимации (дек. 2026): текст доказательства появляется сразу */
+    decorateProof(d, body);
+    clearTimeout(d._pt); d.classList.remove('lit'); body.style.maxHeight = '';
+    if (d.classList.contains('collapsed')) {
+      d.classList.remove('collapsed');
+      if (body.scrollHeight > 560) addCollapseTail(d, body);
+      if (window.MathJax && window.MathJax.typesetPromise) window.MathJax.typesetPromise([body]).catch(function(){});
+    } else d.classList.add('collapsed');
+    return;
 
     if (d.classList.contains('collapsed')) {
       decorateProof(d, body);

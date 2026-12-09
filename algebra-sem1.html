@@ -2875,6 +2875,13 @@ html.arriving .backdrop,html.arriving .sidebar{
 .q-part + .q-part { margin-top: 1.6rem; padding-top: 1.3rem; border-top: 1px dashed var(--border); }
 .q-part-title { font-weight: 600; font-size: 1.02rem; line-height: 1.35; color: var(--ink); margin: 0 0 .85rem; }
 </style>
+<style id="mh-proof">
+/* доказательство раскрывается сразу (дек. 2026): без поочерёдного вступления шагов,
+   прорисовки линейки и плавной высоты */
+html body .derivation .deriv-body { transition: none !important; }
+html body .derivation::before { transition: none !important; }
+html body .derivation.lit .deriv-body > *, html body .derivation.lit .def-text > * { animation: none !important; }
+</style>
 <style id="mh-nav">
 /* ── нижняя панель 1-го семестра: закреплена, подписи читаются (дек. 2026) ── */
 html body .tab { color: var(--ink-soft); }
@@ -10011,7 +10018,15 @@ if ('serviceWorker' in navigator) {
     if (!d) return;
     var body = d.querySelector('.deriv-body');
     if (!body) return;
-    if (calm()) { decorateProof(d, body); d.classList.toggle('collapsed'); return; }
+    /* раскрытие без анимации (дек. 2026): текст доказательства появляется сразу */
+    decorateProof(d, body);
+    clearTimeout(d._pt); d.classList.remove('lit'); body.style.maxHeight = '';
+    if (d.classList.contains('collapsed')) {
+      d.classList.remove('collapsed');
+      if (body.scrollHeight > 560) addCollapseTail(d, body);
+      if (window.MathJax && window.MathJax.typesetPromise) window.MathJax.typesetPromise([body]).catch(function(){});
+    } else d.classList.add('collapsed');
+    return;
 
     if (d.classList.contains('collapsed')) {
       decorateProof(d, body);
