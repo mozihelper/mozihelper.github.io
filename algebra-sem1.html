@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html lang="ru">
+<html lang="ru" class="no-intro">
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=5.0">
@@ -2875,9 +2875,22 @@ html.arriving .backdrop,html.arriving .sidebar{
 .q-part + .q-part { margin-top: 1.6rem; padding-top: 1.3rem; border-top: 1px dashed var(--border); }
 .q-part-title { font-weight: 600; font-size: 1.02rem; line-height: 1.35; color: var(--ink); margin: 0 0 .85rem; }
 </style>
+<style id="mh-nav">
+/* ── нижняя панель 1-го семестра: закреплена, подписи читаются (дек. 2026) ── */
+html body .tab { color: var(--ink-soft); }
+html body .tab.on { color: var(--ruby); }
+html body .tab.is-soon { opacity: 1; }
+@media (max-width: 859px) {
+  html body .tabbar { grid-template-columns: repeat(4, 1fr); }
+  html body .tab { font-size: .72rem; font-weight: 600; letter-spacing: .01em; gap: 5px; }
+  html body .tab svg { width: 22px; height: 22px; }
+  html body .tab::after { width: 32px; height: 3px; border-radius: 0 0 3px 3px; }
+}
+html body .curtain { display: none !important; }
+</style>
 </head>
 <body>
-<div class="curtain" id="curtain" aria-hidden="true"></div>
+
 <!-- ========== TOPBAR ========== -->
 <header class="topbar">
   <button class="tb-back" id="tbBack" onclick="tbBackAction()">
@@ -9854,7 +9867,7 @@ if ('serviceWorker' in navigator) {
   window.quizForCurrentTicket = function(){
     var n = openN;
     if (n == null || typeof TICKET_QUIZ === 'undefined' || !TICKET_QUIZ[n]) return;
-    if (typeof dqStartTicket === 'function') dqStartTicket(n);
+    if (typeof dqStartTicket === 'function') { QState.from = 'ticket'; QState.inMenu = false; dqStartTicket(n); }
   };
 
   /* ───── «продолжить с места» ───── */
@@ -9934,7 +9947,7 @@ if ('serviceWorker' in navigator) {
     if (lab) lab.textContent = (id === 'start') ? 'Семестры' : 'Билеты';
     document.querySelectorAll('.tab').forEach(function(b){
       var tb = b.getAttribute('data-tab');
-      b.classList.toggle('on', tb === id || (id === 'ticket' && tb === 'start') || (id === 'quiz' && tb === 'prep'));
+      b.classList.toggle('on', tb === id || (id === 'ticket' && tb === 'start') || (id === 'quiz' && tb === ((window.QState && QState.from === 'ticket' && !QState.inMenu) ? 'start' : 'prep')));
     });
     var bar = document.getElementById('tabbar');
     if (bar) bar.classList.remove('hide');
@@ -9955,7 +9968,7 @@ if ('serviceWorker' in navigator) {
     if (!bar) return;
     var y = window.pageYOffset;
     if (Math.abs(y - lastY) < 10) return;
-    bar.classList.toggle('hide', y > lastY && y > 170);
+    /* панель закреплена (дек. 2026): не прячем */
     lastY = y;
   }, { passive: true });
 
@@ -10506,5 +10519,173 @@ html.sweeping #msGear,html.arriving #msGear{opacity:0;pointer-events:none}
 })();
 </script>
 <div class="site-credit" style="text-align:center;padding:22px 16px 30px;font-size:13px;line-height:1.5;color:var(--ink-soft,#888)">Разработчик: студент 1-го курса экономического факультета СПбГУ Александр Мозин</div>
+<script id="mh-nav-js">
+/* ───── «Назад» по истории экранов (дек. 2026) ─────
+   Переход внутрь (вопрос, квиз) — новый шаг истории; вкладки шаг заменяют.
+   Стрелка в шапке, «Выйти» в квизе и «назад» на Android идут на шаг назад
+   и восстанавливают экран и место прокрутки. */
+(function(){
+  if (!window.history || !history.pushState || !history.replaceState) return;
+  try { history.scrollRestoration = 'manual'; } catch (e) {}
+  var NAV = [], restoring = false, stepping = false, quizNav = false;
+
+  function st(){ var s = history.state; return (s && s.mz) ? s : null; }
+  function depth(){ var s = st(); return s ? s.d : 0; }
+  function cur(){ var a = document.querySelector('.topic-page.active'); return a ? a.id.replace(/^page-/, '') : 'start'; }
+  function tkN(){ var t = document.getElementById('tkNum'); return t ? (Number(t.textContent) || null) : null; }
+  function paneNow(){ var c = document.querySelector('#page-prep .pr-card.on'); return c ? c.getAttribute('data-pane') : null; }
+  function snap(kind){
+    var id = cur(), s = { mz: 1, d: depth(), scr: id, y: window.pageYOffset || 0 };
+    if (id === 'ticket') s.n = tkN();
+    if (id === 'prep') s.pane = paneNow();
+    if (id === 'soon') { var sn = document.getElementById('soonName'); s.name = sn ? sn.textContent : ''; }
+    if (id === 'quiz' && window.QState) {
+      s.quiz = kind || (QState.inMenu ? 'menu' : 'run');
+      s.t = QState.ticket; s.theme = QState.theme; s.from = QState.from;
+    }
+    return s;
+  }
+  function url(s){ return (s.scr === 'ticket' && s.n) ? '#b' + s.n : location.pathname + location.search; }
+  function name(s){
+    if (!s) return 'Назад';
+    if (s.scr === 'start') return 'Билеты';
+    if (s.scr === 'ticket') return 'Вопрос ' + (s.n < 10 ? '0' : '') + s.n;
+    if (s.scr === 'prep') return 'Подготовка';
+    if (s.scr === 'quiz') return s.quiz === 'menu' ? 'Квизы' : 'Квиз';
+    if (s.scr === 'demo') return 'Демо';
+    if (s.scr === 'soon') return s.name || 'Назад';
+    return 'Назад';
+  }
+  function label(){
+    var lab = document.getElementById('tbBackLabel');
+    if (lab && depth() > 0) lab.textContent = name(NAV[depth() - 1]);
+  }
+  /* записать в текущий шаг, где мы сейчас (экран, прокрутка) */
+  function save(){
+    if (restoring) return;
+    var old = st(), s = snap(old && old.scr === cur() ? old.quiz : null);
+    if (old) s.d = old.d;
+    history.replaceState(s, '');
+    NAV[s.d] = s;
+  }
+  function push(kind){
+    var s = snap(kind); s.d = depth() + 1;
+    history.pushState(s, '', url(s));
+    NAV.length = s.d; NAV[s.d] = s;
+    label();
+  }
+  function replace(kind){
+    var s = snap(kind); s.d = depth();
+    history.replaceState(s, '', url(s));
+    NAV[s.d] = s;
+    label();
+  }
+  /* вкладка — корень раздела: «назад» с неё ведёт к списку билетов / на «Семестры» */
+  function root(){
+    var s = snap(); s.d = 0;
+    history.replaceState(s, '', url(s));
+    NAV = [s];
+  }
+
+  var _open = window.openTicket;
+  if (typeof _open === 'function') window.openTicket = function(n){
+    if (restoring || quizNav) return _open.apply(this, arguments);
+    var was = cur(), wasN = tkN();
+    save();
+    var r = _open.apply(this, arguments);
+    if (cur() !== 'ticket') return r;
+    if (stepping || (was === 'ticket' && wasN === Number(n))) replace(); else push();
+    return r;
+  };
+  var _step = window.stepTicket;
+  if (typeof _step === 'function') window.stepTicket = function(){
+    stepping = true;
+    try { return _step.apply(this, arguments); } finally { stepping = false; }
+  };
+  var _show = window.showScreen;
+  if (typeof _show === 'function') window.showScreen = function(id){
+    if (restoring || quizNav) return _show.apply(this, arguments);
+    var r = _show.apply(this, arguments);
+    root();
+    return r;
+  };
+  var _soon = window.showSoon;
+  if (typeof _soon === 'function') window.showSoon = function(){
+    if (restoring) return _soon.apply(this, arguments);
+    var r = _soon.apply(this, arguments);
+    root();
+    return r;
+  };
+  var _back = window.tbBackAction;
+  window.tbBackAction = function(){
+    if (depth() > 0) { history.back(); return; }
+    if (cur() === 'start' && typeof _back === 'function') return _back.apply(this, arguments);
+    window.showScreen('start');
+  };
+
+  /* крючки движка квиза (quiz-sem1.js) */
+  window.dqNav = function(phase, kind){
+    if (restoring) return;
+    if (phase === 'before') { save(); quizNav = true; setTimeout(function(){ quizNav = false; }, 0); return; }
+    quizNav = false;
+    var p = st(), t = window.QState ? QState.ticket : null;
+    if (p && p.scr === 'quiz' && p.quiz === kind && (kind === 'menu' || p.t === t)) replace(kind);
+    else push(kind);
+  };
+  window.dqNavBack = function(){
+    if (depth() > 0) { history.back(); return true; }
+    return false;
+  };
+
+  function scrollBack(y){
+    y = y || 0;
+    requestAnimationFrame(function(){
+      window.scrollTo(0, y);
+      setTimeout(function(){ if (Math.abs((window.pageYOffset || 0) - y) > 4) window.scrollTo(0, y); }, 140);
+    });
+  }
+  function restore(s){
+    if (s.scr === 'quiz') {
+      if (typeof window.loadQuizBase !== 'function') return;
+      window.loadQuizBase().then(function(){
+        restoring = true;
+        try {
+          if (s.quiz === 'menu') { if (s.theme) QState.theme = s.theme; openQuizMenu(); }
+          else if (QState.ticket === s.t && QState.qs && QState.qs.length) { dqShowQuizScreen(); dqRenderQ(); }
+          else { QState.from = s.from; QState.inMenu = false; dqStartTicket(s.t); }
+        } catch (e) {}
+        restoring = false;
+        label();
+      });
+      return;
+    }
+    if (s.scr === 'ticket' && s.n) window.openTicket(s.n);
+    else if (s.scr === 'soon') window.showSoon(s.name || 'База');
+    else {
+      window.showScreen(s.scr || 'start');
+      if (s.scr === 'prep' && s.pane && typeof window.prepPane === 'function') window.prepPane(s.pane);
+    }
+    scrollBack(s.y);
+  }
+  window.addEventListener('popstate', function(e){
+    var s = e.state;
+    if (!s || !s.mz) return;
+    restoring = true;
+    try { restore(s); } catch (err) {}
+    restoring = false;
+    if (s.scr !== 'ticket' && location.hash) history.replaceState(s, '', url(s));
+    NAV[s.d] = s;
+    label();
+  });
+
+  /* первый шаг: адрес не трогаем — по #bN страница сама откроет вопрос */
+  (function(){
+    var old = st(), s = snap();
+    s.d = old ? old.d : 0;
+    history.replaceState(s, '');
+    NAV[s.d] = s;
+  })();
+})();
+</script>
 </body>
 </html>

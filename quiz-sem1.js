@@ -22761,12 +22761,33 @@ function dqShowQuizScreen(){
   else if (typeof showTopic === 'function') showTopic('quiz');
 }
 
+/* Выход из квиза: на тот экран, откуда квиз открыт (вопрос, выбор билета,
+   подготовка). Подтверждение — только если квиз начат и не закончен. */
+function dqExit(force){
+  var q = QState.qs || [];
+  var mid = !QState.inMenu && q.length && QState.idx < q.length && (QState.idx > 0 || QState.answered);
+  if (!force && mid && !confirm('Прервать квиз?')) return;
+  if (typeof dqNavBack === 'function' && dqNavBack()) return;
+  if (QState.basics && typeof showTopic === 'function') { showTopic('basics'); return; }
+  if (!QState.inMenu && QState.from === 'ticket' && typeof openTicket === 'function') { openTicket(QState.ticket); return; }
+  if (!QState.inMenu && QState.from === 'menu') { openQuizMenu(); return; }
+  if (typeof showScreen === 'function') showScreen(QState.inMenu ? 'prep' : 'start');
+  else if (typeof showTopic === 'function') showTopic('start');
+}
+function dqBackLabel(){
+  if (QState.from === 'ticket') return '← К вопросу ' + QState.ticket;
+  if (QState.from === 'menu') return '← К выбору билета';
+  return '← Назад';
+}
+
 function dqLockSvg(){
   return '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="5" y="11" width="14" height="10" rx="2"/><path d="M8 11V7a4 4 0 0 1 8 0v4"/></svg>';
 }
 function dqThemeShort(t){ return (THEME_NAMES[t]||('Тема '+t)).split('·')[0].trim(); }
 
 function openQuizMenu(){
+  if (typeof dqNav === 'function') dqNav('before');
+  QState.inMenu = true;
   dqShowQuizScreen();
   // если текущая тема под замком или пуста — берём первую доступную
   if (DEMO_LOCKED_THEMES.indexOf(QState.theme) >= 0) {
@@ -22807,7 +22828,7 @@ function openQuizMenu(){
       '<div class="quiz-header"><div class="quiz-header-top"><div>'
     + '<div class="topic-eyebrow">Подготовка по билетам</div>'
     + '<div class="quiz-title">Квизы</div></div>'
-    + '<button class="quiz-back" onclick="showTopic(\'start\')">← На главную</button>'
+    + '<button class="quiz-back" onclick="dqExit(true)">← Назад</button>'
     + '</div></div>'
     + '<p style="color:var(--ink-soft);font-size:0.95rem;margin-bottom:0.2rem;">Выбери тему и билет.</p>'
     + '<div class="dq-tabs">' + tabs + '</div>'
@@ -22818,7 +22839,8 @@ function openQuizMenu(){
     + locknote;
 
   if (window.MathJax && window.MathJax.typesetPromise) setTimeout(function(){ window.MathJax.typesetPromise([c]).catch(function(){}); }, 30);
-  window.scrollTo({top:0, behavior:'smooth'});
+  window.scrollTo({top:0, behavior:'auto'});
+  if (typeof dqNav === 'function') dqNav('after', 'menu');
 }
 
 function dqSelectTheme(t){
@@ -22868,6 +22890,9 @@ function dqPick15(pool){
 function dqStartTicket(n){
   if (DEMO_LOCKED_THEMES.indexOf(TICKET_THEME[n]) >= 0) return;
   if (!TICKET_QUIZ[n]) return;
+  if (typeof dqNav === 'function') dqNav('before');
+  if (QState.inMenu) QState.from = 'menu';
+  QState.inMenu = false;
   QState.basics = false;
   QState.ticket = n;
   if (TICKET_THEME[n]) QState.theme = TICKET_THEME[n];
@@ -22875,6 +22900,7 @@ function dqStartTicket(n){
   QState.qs = dqPick15(TICKET_QUIZ[n]).map(dqShuffleQ);
   QState.idx = 0; QState.score = 0; QState.answered = false; QState.sel = [];
   dqRenderQ();
+  if (typeof dqNav === 'function') dqNav('after', 'run');
 }
 
 function dqRenderQ(){
@@ -22899,7 +22925,7 @@ function dqRenderQ(){
       '<div class="quiz-header"><div class="quiz-header-top"><div>'
     + '<div class="topic-eyebrow">' + (QState.basics ? 'Термины прошлого семестра' : ('Билет ' + QState.ticket + ' · ' + dqThemeShort(QState.theme))) + '</div>'
     + '<div class="quiz-title">Вопрос ' + (cur+1) + ' / ' + total + '</div></div>'
-    + '<button class="quiz-back" onclick="if(confirm(\'Прервать квиз?\')) ' + (QState.basics ? 'showTopic(\'basics\')' : 'openQuizMenu()') + '">✕ Выйти</button>'
+    + '<button class="quiz-back" onclick="dqExit()">✕ Выйти</button>'
     + '</div>'
     + '<div class="quiz-progress"><span>' + (cur+1) + ' / ' + total + '</span>'
     + '<div class="quiz-progress-bar"><div class="quiz-progress-fill" style="width:' + progress + '%"></div></div>'
@@ -22987,7 +23013,8 @@ function dqResult(){
     ? '<button class="quiz-btn quiz-btn-primary" onclick="startBasicsQuiz()">Пройти снова</button>'
       + '<button class="quiz-btn quiz-btn-ghost" onclick="showTopic(\'basics\')">К терминам</button>'
     : '<button class="quiz-btn quiz-btn-primary" onclick="dqStartTicket(' + QState.ticket + ')">Пройти снова</button>'
-      + '<button class="quiz-btn quiz-btn-ghost" onclick="openQuizMenu()">Другой билет</button>';
+      + '<button class="quiz-btn quiz-btn-ghost" onclick="dqExit(true)">' + dqBackLabel() + '</button>'
+      + (QState.from === 'menu' ? '' : '<button class="quiz-btn quiz-btn-ghost" onclick="openQuizMenu()">Другой билет</button>');
   c.innerHTML =
       '<div class="quiz-header"><div class="quiz-header-top"><div>'
     + '<div class="topic-eyebrow">' + (QState.basics ? 'Термины · итог' : ('Билет ' + QState.ticket + ' · итог')) + '</div>'
@@ -22997,9 +23024,8 @@ function dqResult(){
     + '<div class="quiz-result-message">' + msg + '</div>'
     + '<div class="quiz-result-actions">'
     + againBtn
-    + '<button class="quiz-btn quiz-btn-ghost" onclick="showTopic(\'start\')">На главную</button>'
     + '</div></div>';
-  window.scrollTo({top:0, behavior:'smooth'});
+  window.scrollTo({top:0, behavior:'auto'});
 }
 
 function startBasicsQuiz(){
