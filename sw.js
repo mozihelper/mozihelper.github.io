@@ -6,11 +6,15 @@
    «Доступно обновление» предлагает перезагрузить страницу.
    Остальное (скрипты, шрифты, PDF, MathJax, иконки) — только из кэша, без
    повторных скачиваний: эти файлы обновляются вместе с версией кэша. */
-const CACHE = 'mozi-v145';
+const CACHE = 'mozi-v147';
 const FILES = 'mozi-files';   /* материалы, сохранённые пользователем: не чистится при обновлениях */
 const SHELL = [
   './',
   './index.html',
+  './mozi-dc.js',
+  './mozi-app.js',
+  './cards-sem1.js',
+  './cards-sem2.js',
   './algebra-sem1.html',
   './quiz-sem1.js',
   './quiz-sem2.js',

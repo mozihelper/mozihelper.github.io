@@ -7,7 +7,7 @@
   "scope": "./",
   "display": "standalone",
   "orientation": "portrait",
-  "background_color": "#0c0c0e",
+  "background_color": "#0b0b0d",
   "icons": [
     {
       "src": "./icon-192.png",
@@ -24,6 +24,11 @@
       "sizes": "512x512",
       "type": "image/png",
       "purpose": "maskable"
+    },
+    {
+      "src": "./apple-touch-icon.png",
+      "sizes": "180x180",
+      "type": "image/png"
     }
   ],
   "shortcuts": [
@@ -35,5 +40,7 @@
       "name": "1 семестр",
       "url": "./algebra-sem1.html"
     }
-  ]
+  ],
+  "theme_color": "#0b0b0d",
+  "id": "./"
 }
