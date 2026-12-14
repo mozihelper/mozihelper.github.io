@@ -1557,18 +1557,18 @@ window.MZS = {
 };
 window.MZPH = function (r) {
   if (r.name === 'ticket' && r.n >= 1 && r.n <= NT) return ['t-tk', window.MZC_tk, { n: r.n }, 'tk' + r.n, false];
-  if (r.name === 'quiz' && (r.n || r.chap || (r.terms && SEM === 2))) return ['t-quiz', window.MZC_quiz, { n: r.n, chap: r.chap, terms: r.terms }, 'quiz' + (r.n || '') + '-' + (r.chap || '') + (r.terms ? 't' : ''), false];
+  if (r.name === 'quiz' && (r.n || r.chap || r.terms)) return ['t-quiz', window.MZC_quiz, { n: r.n, chap: r.chap, terms: r.terms }, 'quiz' + (r.n || '') + '-' + (r.chap || '') + (r.terms ? 't' : ''), false];
   if (r.name === 'prep') return ['t-prep', window.MZC_prep, {}, 'prep'];
   if (r.name === 'task' && r.n >= 1) return ['t-task', window.MZC_task, { n: r.n, i: r.i }, 'task' + r.n, false];
   if (r.name === 'demo') return ['t-demo', window.MZC_demo, {}, 'demo'];
-  if (r.name === 'basics' && SEM === 2) return ['t-basics', window.MZC_basics, {}, 'basics'];
+  if (r.name === 'basics') return ['t-basics', window.MZC_basics, {}, 'basics'];
   return ['t-list', window.MZC_list, {}, 'list'];
 };
 window.MZPANE = function () { var r = MZ.route(), k = { quiz: 'pQuiz', 'var': 'pVar', tasks: 'pTask' }[r.pane]; if (k) return k;
   try { return sessionStorage.getItem('mz_pane' + SEM) || 'pVar'; } catch (e) { return 'pVar'; } };
 window.MZVR = function () { try { return JSON.parse(sessionStorage.getItem('mz_var' + SEM) || 'null'); } catch (e) { return null; } };
 MZ.urls({ Tickets: '#', DesktopTk: '#', Ticket: '#', Prep: '#prep', DeskPrep: '#prep', Quiz: '#prep-quiz', DeskQuiz: '#prep-quiz', Task: '#prep-tasks', DeskTask: '#prep-tasks',
-  Demo: '#demo', DeskDemo: '#demo', Basics: 2 === 2 ? '#basics' : 'algebra-sem2.html#basics', DeskBasics: 2 === 2 ? '#basics' : 'algebra-sem2.html#basics' });
+  Demo: '#demo', DeskDemo: '#demo', Basics: '#basics', DeskBasics: '#basics' });
 window.MZC_list = (function () {
 
 class Component extends DCLogic {
@@ -2035,7 +2035,8 @@ const MZQZ = {
   pick(pool, all) { const by = { 1: [], 2: [], 3: [] }; pool.forEach((q) => { (by[q.level] || by[2]).push(q); });
     let out = []; if (all) out = MZQZ.shuffle(pool.slice()); else [1, 2, 3].forEach((l) => { out = out.concat(MZQZ.shuffle(by[l].slice()).slice(0, 5)); });
     return out.map((q) => { const perm = MZQZ.shuffle(q.opts.map((o, i) => i)); const c = Array.isArray(q.correct) ? q.correct : [q.correct];
-      return { q: q, perm: perm, c: c.map((x) => perm.indexOf(x)), m: q.type === 'multi', l: q.level || 2 }; }); }
+      return { q: q, perm: perm, c: c.map((x) => perm.indexOf(x)), m: q.type === 'multi', l: q.level || (all ? 1 : 2) }; }); },
+  exp(q) { return typeof q.exp === 'string' ? { tldr: q.exp } : (q.exp || {}); }
 };
 class Component extends DCLogic {
   constructor(props) { super(props); this.state = Object.assign({ th: MZ.th(), qs: null, idx: 0, sel: [], ans: false, res: [], burst: 0, conf: false, qa: 0, err: '' }, this.prefRead()); }
@@ -2061,7 +2062,7 @@ class Component extends DCLogic {
   start() { const qs = MZQZ.pick(this.pool(), !!this.props.terms); this.saved = false;
     this.setState({ qs: qs, idx: 0, sel: [], ans: false, res: [], burst: 0, conf: false, qa: this.state.qa + 1 }, () => { const sc = this.__host.querySelector('.mz-sc'); if (sc) sc.scrollTop = 0; }); }
   post() { const st = this.state; if (!st.qs) return; const cur = st.qs[st.idx]; if (!cur) return;
-    const q = cur.q, e = q.exp || {}, todo = [];
+    const q = cur.q, e = MZQZ.exp(q), todo = [];
     this.__host.querySelectorAll('[data-qh]').forEach((el) => { const k = st.qa + ':' + st.idx; if (el.__f === k) return; el.__f = k;
       const h = el.getAttribute('data-qh'); let t = '';
       if (h === 'q') t = q.q; else if (h === 't') t = e.tldr; else if (h === 'd') t = e.detail; else if (h === 'v') t = e.variants;
@@ -2103,7 +2104,7 @@ class Component extends DCLogic {
             if (cur.m) { const s = this.state.sel.slice(), q = s.indexOf(j); if (q >= 0) s.splice(q, 1); else s.push(j); this.setState({ sel: s }); }
             else this.reveal([j]); } });
       }
-      const e = cur.q.exp || {};
+      const e = MZQZ.exp(cur.q);
       v.cq = [{ key: st.qa + '-' + st.idx, k: st.idx + 1, N: N, ln: lv[0], lf: lv[1], lb: lv[2], multi: cur.m, opts: opts, hasT: !!e.tldr, hasD: !!e.detail, hasV: !!e.variants }];
     }
     v.showCheck = !!cur && !done && cur.m && !st.ans; v.noSel = st.sel.length === 0 ? 'true' : 'false';
@@ -2119,12 +2120,12 @@ class Component extends DCLogic {
         bg: r === true ? 'var(--green)' : r === false ? 'var(--red)' : isCur ? 'var(--brand)' : 'var(--track)', c: isCur ? 'mz-cur' : (r !== undefined ? 'mz-done' : '') }; });
     const pct = Math.round(score / N * 100);
     v.pct = pct + '%'; v.ringOff = (339.3 * (1 - score / N)).toFixed(1);
-    v.msg = pct === 100 ? 'Идеально! Билет освоен.' : pct >= 85 ? 'Отличный результат.' : pct >= 70 ? 'Хорошо, но есть над чем поработать.' : pct >= 50 ? 'Половина есть. Стоит повторить теорию билета.' : 'Нужно повторить материал и пройти снова.';
+    v.msg = pct === 100 ? (p.terms ? 'Идеально! База освоена.' : 'Идеально! Билет освоен.') : pct >= 85 ? 'Отличный результат.' : pct >= 70 ? 'Хорошо, но есть над чем поработать.' : pct >= 50 ? (p.terms ? 'Половина есть. Стоит перечитать понятия.' : 'Половина есть. Стоит повторить теорию билета.') : 'Нужно повторить материал и пройти снова.';
     const tl = p.chap ? MZTILES[p.chap - 1] : null;
     v.resHead = p.n ? 'Билет ' + p.n + ' · итог' : tl ? (tl[0] ? 'Глава ' + tl[0] : tl[1]) + ' · итог' : 'Термины · итог';
     v.backH = p.n ? '#b' + p.n : (p.terms ? '#basics' : '#prep-quiz');
     v.backL = p.n ? 'К вопросу ' + p.n : (p.terms ? 'К терминам' : 'К квизам');
-    v.otherH = p.n ? '#' : '#prep-quiz'; v.otherL = p.n ? 'Другой билет' : 'Другая глава';
+    v.otherH = p.n ? '#' : '#prep-quiz'; v.otherL = p.n ? 'Другой билет' : p.terms ? 'Квизы по главам' : 'Другая глава';
     v.goBack = (e) => { if (e && e.preventDefault) e.preventDefault(); MZ.back(v.backH); };
     v.again = () => this.start();
     v.conf = st.conf; v.stay = () => this.setState({ conf: false });
@@ -2735,7 +2736,8 @@ const MZQZ = {
   pick(pool, all) { const by = { 1: [], 2: [], 3: [] }; pool.forEach((q) => { (by[q.level] || by[2]).push(q); });
     let out = []; if (all) out = MZQZ.shuffle(pool.slice()); else [1, 2, 3].forEach((l) => { out = out.concat(MZQZ.shuffle(by[l].slice()).slice(0, 5)); });
     return out.map((q) => { const perm = MZQZ.shuffle(q.opts.map((o, i) => i)); const c = Array.isArray(q.correct) ? q.correct : [q.correct];
-      return { q: q, perm: perm, c: c.map((x) => perm.indexOf(x)), m: q.type === 'multi', l: q.level || 2 }; }); }
+      return { q: q, perm: perm, c: c.map((x) => perm.indexOf(x)), m: q.type === 'multi', l: q.level || (all ? 1 : 2) }; }); },
+  exp(q) { return typeof q.exp === 'string' ? { tldr: q.exp } : (q.exp || {}); }
 };
 
 
@@ -2782,7 +2784,7 @@ class Component extends DCLogic {
   start() { const qs = MZQZ.pick(this.pool(), !!this.props.terms); this.saved = false;
     this.setState({ qs: qs, idx: 0, sel: [], ans: false, res: [], burst: 0, conf: false, qa: this.state.qa + 1 }, () => { const sc = this.__host.querySelector('.mz-sc'); if (sc) sc.scrollTop = 0; }); }
   post() { const st = this.state; if (!st.qs) return; const cur = st.qs[st.idx]; if (!cur) return;
-    const q = cur.q, e = q.exp || {}, todo = [];
+    const q = cur.q, e = MZQZ.exp(q), todo = [];
     this.__host.querySelectorAll('[data-qh]').forEach((el) => { const k = st.qa + ':' + st.idx; if (el.__f === k) return; el.__f = k;
       const h = el.getAttribute('data-qh'); let t = '';
       if (h === 'q') t = q.q; else if (h === 't') t = e.tldr; else if (h === 'd') t = e.detail; else if (h === 'v') t = e.variants;
@@ -2895,7 +2897,7 @@ class Component extends DCLogic {
             if (cur.m) { const s = this.state.sel.slice(), q = s.indexOf(j); if (q >= 0) s.splice(q, 1); else s.push(j); this.setState({ sel: s }); }
             else this.reveal([j]); } });
       }
-      const e = cur.q.exp || {};
+      const e = MZQZ.exp(cur.q);
       v.cq = [{ key: st.qa + '-' + st.idx, k: st.idx + 1, N: N, ln: lv[0], lf: lv[1], lb: lv[2], multi: cur.m, opts: opts, hasT: !!e.tldr, hasD: !!e.detail, hasV: !!e.variants }];
     }
     v.showCheck = !!cur && !done && cur.m && !st.ans; v.noSel = st.sel.length === 0 ? 'true' : 'false';
@@ -2911,12 +2913,12 @@ class Component extends DCLogic {
         bg: r === true ? 'var(--green)' : r === false ? 'var(--red)' : isCur ? 'var(--brand)' : 'var(--track)', c: isCur ? 'mz-cur' : (r !== undefined ? 'mz-done' : '') }; });
     const pct = Math.round(score / N * 100);
     v.pct = pct + '%'; v.ringOff = (339.3 * (1 - score / N)).toFixed(1);
-    v.msg = pct === 100 ? 'Идеально! Билет освоен.' : pct >= 85 ? 'Отличный результат.' : pct >= 70 ? 'Хорошо, но есть над чем поработать.' : pct >= 50 ? 'Половина есть. Стоит повторить теорию билета.' : 'Нужно повторить материал и пройти снова.';
+    v.msg = pct === 100 ? (p.terms ? 'Идеально! База освоена.' : 'Идеально! Билет освоен.') : pct >= 85 ? 'Отличный результат.' : pct >= 70 ? 'Хорошо, но есть над чем поработать.' : pct >= 50 ? (p.terms ? 'Половина есть. Стоит перечитать понятия.' : 'Половина есть. Стоит повторить теорию билета.') : 'Нужно повторить материал и пройти снова.';
     const tl = p.chap ? MZTILES[p.chap - 1] : null;
     v.resHead = p.n ? 'Билет ' + p.n + ' · итог' : tl ? (tl[0] ? 'Глава ' + tl[0] : tl[1]) + ' · итог' : 'Термины · итог';
     v.backH = p.n ? '#b' + p.n : (p.terms ? '#basics' : '#prep-quiz');
     v.backL = p.n ? 'К вопросу ' + p.n : (p.terms ? 'К терминам' : 'К квизам');
-    v.otherH = p.n ? '#' : '#prep-quiz'; v.otherL = p.n ? 'Другой билет' : 'Другая глава';
+    v.otherH = p.n ? '#' : '#prep-quiz'; v.otherL = p.n ? 'Другой билет' : p.terms ? 'Квизы по главам' : 'Другая глава';
     v.goBack = (e) => { if (e && e.preventDefault) e.preventDefault(); MZ.back(v.backH); };
     v.again = () => this.start();
     v.conf = st.conf; v.stay = () => this.setState({ conf: false });
@@ -3176,7 +3178,7 @@ class Component extends DCLogic {
   return Component;
 })();
 MZ.settingsSpec = ["t-set", window.MZC_set];
-MZ.boot({ phone: MZPH, desk: function (r) { if (r.name === 'list' || r.name === 'ticket') return ['t-dtk', window.MZC_dtk, {}, 'dtk']; if (r.name === 'demo') return ['t-ddemo', window.MZC_ddemo, {}, 'ddemo']; if (r.name === 'basics' && SEM === 2) return ['t-dbasics', window.MZC_dbasics, {}, 'dbasics']; if (r.name === 'prep') return ['t-dprep', window.MZC_dprep, {}, 'dprep']; if (r.name === 'quiz' && (r.n || r.chap || (r.terms && SEM === 2))) return ['t-dquiz', window.MZC_dquiz, { n: r.n, chap: r.chap, terms: r.terms }, 'dquiz' + (r.n || '') + '-' + (r.chap || '') + (r.terms ? 't' : ''), false]; if (r.name === 'task' && r.n >= 1) return ['t-dtask', window.MZC_dtask, { n: r.n, i: r.i }, 'dtask' + r.n, false]; return ['t-dtk', window.MZC_dtk, {}, 'dtk']; } });
+MZ.boot({ phone: MZPH, desk: function (r) { if (r.name === 'list' || r.name === 'ticket') return ['t-dtk', window.MZC_dtk, {}, 'dtk']; if (r.name === 'demo') return ['t-ddemo', window.MZC_ddemo, {}, 'ddemo']; if (r.name === 'basics') return ['t-dbasics', window.MZC_dbasics, {}, 'dbasics']; if (r.name === 'prep') return ['t-dprep', window.MZC_dprep, {}, 'dprep']; if (r.name === 'quiz' && (r.n || r.chap || r.terms)) return ['t-dquiz', window.MZC_dquiz, { n: r.n, chap: r.chap, terms: r.terms }, 'dquiz' + (r.n || '') + '-' + (r.chap || '') + (r.terms ? 't' : ''), false]; if (r.name === 'task' && r.n >= 1) return ['t-dtask', window.MZC_dtask, { n: r.n, i: r.i }, 'dtask' + r.n, false]; return ['t-dtk', window.MZC_dtk, {}, 'dtk']; } });
 </script>
 <div class="mozi-app" id="moziApp" role="dialog" aria-live="polite">
   <div class="t"><b id="moziAppTitle"></b><span id="moziAppText"></span></div>
