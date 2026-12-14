@@ -8,7 +8,7 @@
    ══════════════════════════════════════════════════════════════════════ */
 (function () {
   'use strict';
-  var VERSION = 152;
+  var VERSION = 153;
   var H = document.documentElement, D = document;
   function get(k) { try { return localStorage.getItem(k); } catch (e) { return null; } }
   function put(k, v) { try { if (v == null) localStorage.removeItem(k); else localStorage.setItem(k, String(v)); } catch (e) {} }
@@ -19,7 +19,8 @@
   MZ.th = function () { return H.getAttribute('data-theme') === 'paper' ? 'd' : 'n'; };
   MZ.mode = function () { return get('la_tmode') === 'auto' ? 'a' : MZ.th(); };
   function paintBars() {
-    var bg = { n: '#0b0b0d', d: '#f2f2f7', nw: '#14100c', dw: '#f4ecdd' }[MZ.th() + (get('la_warm') === '1' ? 'w' : '')];
+    var t = MZ.th(), w = get('la_warm') === '1';
+    var bg = t === 'd' && !w && get('la_gn') === '1' ? '#f3f3f3' : { n: '#0b0b0d', d: '#f2f2f7', nw: '#14100c', dw: '#f4ecdd' }[t + (w ? 'w' : '')];
     var list = D.querySelectorAll('meta[name="theme-color"]');
     for (var i = 0; i < list.length; i++) list[i].parentNode.removeChild(list[i]);
     var m = D.createElement('meta'); m.name = 'theme-color'; m.content = bg; D.head.appendChild(m);
@@ -29,6 +30,7 @@
   var PREF = {
     acc:   { k: 'la_acc',   r: function (x) { return /^[bov]$/.test(x || '') ? x : 'b'; }, w: function (v) { return v; } },
     warm:  { k: 'la_warm',  r: function (x) { return x === '1'; }, w: function (v) { return v ? '1' : '0'; } },
+    gn:    { k: 'la_gn',    r: function (x) { return x === '1'; }, w: function (v) { return v ? '1' : '0'; } },   /* тема «Лекция ГН» (поверх дневной) */
     fs:    { k: 'la_fsz',   r: function (x) { var n = parseInt(x == null ? '2' : x, 10); return isNaN(n) ? 2 : Math.max(0, Math.min(4, n)); }, w: function (v) { return String(v); } },
     save:  { k: 'la_save',  r: function (x) { return x === '1'; }, w: function (v) { return v ? '1' : '0'; } },
     anim:  { k: 'la_anim',  r: function (x) { return x !== '0'; }, w: function (v) { return v ? '1' : '0'; } },
@@ -41,7 +43,7 @@
   function prefClass(st) {
     var p = MZ.prefs(), v = function (k) { return st && k in st ? st[k] : p[k]; };
     var save = v('save');
-    return (v('warm') ? ' mz-w' : '') + (v('acc') === 'o' ? ' mz-o' : v('acc') === 'v' ? ' mz-v' : '')
+    return (v('warm') ? ' mz-w' : '') + (v('gn') ? ' mz-k' : '') + (v('acc') === 'o' ? ' mz-o' : v('acc') === 'v' ? ' mz-v' : '')
       + (save || !v('anim') ? ' mz-s' : '') + (save || !v('glass') ? ' mz-ng' : '') + (save || !v('glow') ? ' mz-nglow' : '');
   }
   /* каждый экран (из макета) получает настройки при создании и ставит классы по ним — до первой отрисовки */
@@ -49,16 +51,18 @@
     var P = C && C.prototype; if (!P || P.__mzp) return C; P.__mzp = true;
     var pr = P.prefRead, pc = P.prefCls;
     P.prefRead = function () { return Object.assign(pr ? pr.call(this) : {}, MZ.prefs()); };
-    P.prefCls = function (st) { return (pc ? pc.call(this, st) : '').replace(/ mz-(s|ng|nglow|w|o|v)(?![\w-])/g, '') + prefClass(st); };
+    P.prefCls = function (st) { return (pc ? pc.call(this, st) : '').replace(/ mz-(s|ng|nglow|w|k|o|v)(?![\w-])/g, '') + prefClass(st); };
     return C;
   };
   var lastAW = null;
   function applyAttrs() {
-    var p = MZ.prefs(), aw = p.acc + (p.warm ? 'w' : '');
+    var p = MZ.prefs(), aw = p.acc + (p.warm ? 'w' : '') + (p.gn ? 'k' : '');
     /* чертежи живых доказательств следят за data-theme: при смене цвета или тёплого оттенка — тоже перерисовать */
     if (lastAW !== null && lastAW !== aw) setTimeout(function () { H.setAttribute('data-theme', H.getAttribute('data-theme') || 'dusk'); }, 0);
+    if (lastAW !== null && lastAW !== aw) paintBars();
     lastAW = aw;
     if (p.warm) H.setAttribute('data-warm', '1'); else H.removeAttribute('data-warm');
+    if (p.gn) H.setAttribute('data-gn', '1'); else H.removeAttribute('data-gn');
     H.setAttribute('data-acc', p.acc);
     H.setAttribute('data-fsz', String(p.fs));
     if (p.save) H.setAttribute('data-save', '1'); else H.removeAttribute('data-save');
