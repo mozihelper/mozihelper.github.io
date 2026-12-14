@@ -13,8 +13,9 @@
   /* ── компонент ── */
   function DCLogic(props) { this.props = props || {}; this.state = {}; }
   DCLogic.prototype.setState = function (u, cb) {
+    /* новое состояние — новым объектом (как в макетах): обработчик, прочитавший старое состояние, его и видит */
     var s = typeof u === 'function' ? u(this.state, this.props) : u;
-    if (s) for (var k in s) this.state[k] = s[k];
+    if (s) { var n = {}, k; for (k in this.state) n[k] = this.state[k]; for (k in s) n[k] = s[k]; this.state = n; }
     this.__sched(cb);
   };
   DCLogic.prototype.forceUpdate = function (cb) { this.__sched(cb); };

@@ -4,7 +4,7 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>MoziHelper — Литература</title>
-<script id="mz-init">(function(){var h=document.documentElement,L=window.localStorage;function g(k){try{return L.getItem(k)}catch(e){return null}}function s(k,v){try{L.setItem(k,v)}catch(e){}}try{if(g('la_mz')!=='1'){var f={s:'1',m:'2',l:'3',xl:'4'}[g('la_fs')||'m']||'2';if(g('la_fsz')===null)s('la_fsz',f);if(g('la_acc')===null)s('la_acc','b');if(g('la_anim')===null&&g('la_motion')==='calm')s('la_anim','0');s('la_mz','1');}var t=g('la_theme')==='paper'?'paper':'dusk';if(g('la_tmode')==='auto'&&window.matchMedia)t=matchMedia('(prefers-color-scheme: light)').matches?'paper':'dusk';h.setAttribute('data-theme',t);h.setAttribute('data-mz','1');var a=g('la_acc');h.setAttribute('data-acc',/^[bov]$/.test(a||'')?a:'b');if(g('la_warm')==='1')h.setAttribute('data-warm','1');var sv=g('la_save')==='1',an=g('la_anim')!=='0';if(sv)h.setAttribute('data-save','1');h.setAttribute('data-motion',(sv||!an)?'calm':'full');}catch(e){h.setAttribute('data-theme','dusk');}})();</script>
+<script id="mz-init">(function(){var h=document.documentElement,L=window.localStorage;function g(k){try{return L.getItem(k)}catch(e){return null}}function s(k,v){try{L.setItem(k,v)}catch(e){}}try{if(g('la_mz')!=='1'){var f={s:'1',m:'2',l:'3',xl:'4'}[g('la_fs')||'m']||'2';if(g('la_fsz')===null)s('la_fsz',f);if(g('la_acc')===null)s('la_acc','b');if(g('la_anim')===null&&g('la_motion')==='calm')s('la_anim','0');s('la_mz','1');}var t=g('la_theme')==='paper'?'paper':'dusk';if(g('la_tmode')==='auto'&&window.matchMedia)t=matchMedia('(prefers-color-scheme: light)').matches?'paper':'dusk';h.setAttribute('data-theme',t);h.setAttribute('data-mz','1');var a=g('la_acc');h.setAttribute('data-acc',/^[bov]$/.test(a||'')?a:'b');if(g('la_warm')==='1')h.setAttribute('data-warm','1');var sv=g('la_save')==='1',an=g('la_anim')!=='0';if(sv)h.setAttribute('data-save','1');h.setAttribute('data-motion',(sv||!an)?'calm':'full');h.setAttribute('data-glass',(sv||g('la_glass')==='0')?'0':'1');h.setAttribute('data-glow',(sv||g('la_glow')==='0')?'0':'1');if(/iPhone|iPod/.test(navigator.userAgent)&&(navigator.standalone||(window.matchMedia&&matchMedia('(display-mode: standalone)').matches))){var ls=innerWidth>innerHeight,sh=ls?Math.min(screen.width,screen.height):Math.max(screen.width,screen.height);var mh=Math.max(innerHeight,sh);h.classList.add('mz-sa');h.style.setProperty('--mz-h',mh+'px');h.style.setProperty('--mz-gap',(mh-innerHeight)+'px');}}catch(e){h.setAttribute('data-theme','dusk');}})();</script>
 <style>
 body{margin:0}
 a{color:inherit;text-decoration:none}
@@ -110,11 +110,20 @@ html,body{margin:0;padding:0;height:100%;overflow:hidden;overscroll-behavior:non
 html{background:#0b0b0d}html[data-theme="paper"]{background:#f2f2f7}
 html[data-warm="1"][data-theme="dusk"]{background:#14100c}html[data-warm="1"][data-theme="paper"]{background:#f4ecdd}
 #mz-app,#mz-over{position:fixed;inset:0}
+html.mz-sa,html.mz-sa body{height:var(--mz-h,100%)}
+html.mz-sa #mz-app,html.mz-sa #mz-over{bottom:auto;height:var(--mz-h,100%)}
+html.mz-sa .mozi-app{bottom:calc(14px + env(safe-area-inset-bottom,0px) - var(--mz-gap,0px))}
+html.mz-sa .mz-app-toast{bottom:calc(40px + env(safe-area-inset-bottom,0px) - var(--mz-gap,0px))}
 #mz-app>div,#mz-over>div{width:100%!important;height:100%!important;min-height:0!important}
 #mz-over{z-index:60;visibility:hidden;transform:translateX(100%)}
 #mz-over.in{visibility:visible;transform:none;transition:transform .44s cubic-bezier(.22,1,.36,1)}
 #mz-over.out{visibility:visible;transform:translateX(100%);transition:transform .36s cubic-bezier(.4,0,.7,1)}
 html[data-motion="calm"] #mz-over{transition:none!important}
+html[data-motion="calm"] .mozi-app,html[data-motion="calm"] .mz-app-toast{transition:none!important}
+html[data-glass="0"] .mozi-app,html[data-glass="0"] .mz-app-toast{-webkit-backdrop-filter:none!important;backdrop-filter:none!important}
+html[data-glass="0"][data-theme="dusk"] .mozi-app,html[data-glass="0"][data-theme="dusk"] .mz-app-toast{background:#1c1c1e!important}
+html[data-glass="0"][data-theme="paper"] .mozi-app,html[data-glass="0"][data-theme="paper"] .mz-app-toast{background:#ffffff!important}
+.mz-ng [style*="backdrop-filter"]{-webkit-backdrop-filter:none!important;backdrop-filter:none!important}
 /* телефон: вырез и полоска «домой» */
 .mz-phone>div>.mz-sc{box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
 .mz-phone>div>div[style*="top: 14px"]{top:calc(14px + env(safe-area-inset-top,0px))!important}
@@ -389,7 +398,7 @@ class Component extends DCLogic {
 window.MZC_desk = (function () {
 
 class Component extends DCLogic {
-  constructor(props) { super(props); this.state = Object.assign({ th: MZ.th(), mode: MZ.mode(), hit: null, rsq: 0, rtmp: -1, set: false, toast: '', known: [1, 2, 3, 4, 5, 6, 9, 10, 11, 12, 13, 14, 15, 16, 17, 19, 21, 22, 25, 26, 27, 29, 30, 32, 33], conf: false, upd: 0, dl: {}, q: '' }, this.prefRead()); }
+  constructor(props) { super(props); this.state = Object.assign({ th: MZ.th(), mode: MZ.mode(), hit: null, rsq: 0, rtmp: -1, set: false, toast: '', known: MZ.knownList(MZ.sem || 1), conf: false, upd: 0, dl: {}, q: '' }, this.prefRead()); }
   prefRead() { const g = (k, d) => { try { const x = localStorage.getItem(k); return x === null ? d : x; } catch (e) { return d; } };
     return { acc: g('la_acc', 'b'), warm: g('la_warm', '0') === '1', fs: Math.max(0, Math.min(4, parseInt(g('la_fsz', '2'), 10) || 0)),
       save: g('la_save', '0') === '1', anim: g('la_anim', '1') === '1', glass: g('la_glass', '1') === '1', glow: g('la_glow', '1') === '1' }; }
@@ -484,10 +493,10 @@ class Component extends DCLogic {
     v.tapUpd = () => { this.play('upd'); this.setState({ upd: 1 }); setTimeout(() => { if (!this.dead) this.setState({ upd: 2 }); }, 900); };
     v.updLabel = st.upd === 1 ? 'Проверяю обновления…' : st.upd === 2 ? 'У вас последняя версия' : 'Загрузить свежую версию'; v.updOk = st.upd === 2 ? '1' : '0';
     v.knLabel = '1 семестр: знаю ' + st.known.length + ' из 66';
-    v.conf = st.conf; v.confText = 'Снимутся все ' + st.known.length + ' отметок 1 семестра. Отменить это нельзя.';
-    v.askReset = () => { this.play('trash'); if (st.known.length) this.setState({ conf: true }); };
+    v.conf = st.conf; const kn0 = MZ.known(1) + MZ.known(2); v.confText = ((k) => 'Будет снято ' + k + ' ' + (k % 10 === 1 && k % 100 !== 11 ? 'отметка' : (k % 10 >= 2 && k % 10 <= 4 && (k % 100 < 10 || k % 100 >= 20)) ? 'отметки' : 'отметок') + ' в 1 и 2 семестре. Прочитанное останется.')(kn0);
+    v.askReset = () => { this.play('trash'); if (kn0) this.setState({ conf: true }); else this.say('Отметок «Знаю» пока нет'); };
     v.cancelReset = () => this.setState({ conf: false });
-    v.doReset = () => { this.setState({ conf: false, known: [] }); this.say('Отметки «Знаю» сброшены'); };
+    v.doReset = () => { MZ.resetKnow(); this.setState({ conf: false, known: MZ.knownList(MZ.sem || 1) }); this.say('Отметки «Знаю» сброшены'); };
     v.toast = st.toast; v.toastOn = !!st.toast;
     const DLK = ["b0", "b1", "b2", "b3", "b4", "b5", "b6", "b7", "b8", "b9", "b10", "b11", "b12", "b13", "b14", "b15", "b16", "b17", "b18", "b19", "b20", "b21", "b22", "b23", "b24", "b25", "b26", "off"], HERO = 'book';
     v.dlx = (k) => 0;
@@ -589,7 +598,7 @@ class Component extends DCLogic {
     v.tapUpd = () => { this.play('upd'); this.setState({ upd: 1 }); setTimeout(() => { if (!this.dead) this.setState({ upd: 2 }); }, 900); };
     v.updLabel = st.upd === 1 ? 'Проверяю обновления…' : st.upd === 2 ? 'У вас последняя версия' : 'Загрузить свежую версию'; v.updOk = st.upd === 2 ? '1' : '0';
     v.knLabel = '1 семестр: знаю ' + st.kn + ' из 66';
-    v.conf = st.conf; v.confText = 'Снимутся все ' + st.kn + ' отметок 1 семестра. Отменить это нельзя.';
+    v.conf = st.conf; const kn0 = MZ.known(1) + MZ.known(2); v.confText = ((k) => 'Будет снято ' + k + ' ' + (k % 10 === 1 && k % 100 !== 11 ? 'отметка' : (k % 10 >= 2 && k % 10 <= 4 && (k % 100 < 10 || k % 100 >= 20)) ? 'отметки' : 'отметок') + ' в 1 и 2 семестре. Прочитанное останется.')(kn0);
     v.askReset = () => { this.play('trash'); if (st.kn > 0) this.setState({ conf: true }); };
     v.cancelReset = () => this.setState({ conf: false });
     v.doReset = () => this.setState({ conf: false, kn: 0 });

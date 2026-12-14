@@ -8,7 +8,7 @@
    ══════════════════════════════════════════════════════════════════════ */
 (function () {
   'use strict';
-  var VERSION = 147;
+  var VERSION = 149;
   var H = document.documentElement, D = document;
   function get(k) { try { return localStorage.getItem(k); } catch (e) { return null; } }
   function put(k, v) { try { if (v == null) localStorage.removeItem(k); else localStorage.setItem(k, String(v)); } catch (e) {} }
@@ -25,19 +25,48 @@
     var m = D.createElement('meta'); m.name = 'theme-color'; m.content = bg; D.head.appendChild(m);
   }
   MZ.paintBars = paintBars;
+  /* ── настройки вида: одни ключи la_* для всех страниц и экранов ── */
+  var PREF = {
+    acc:   { k: 'la_acc',   r: function (x) { return /^[bov]$/.test(x || '') ? x : 'b'; }, w: function (v) { return v; } },
+    warm:  { k: 'la_warm',  r: function (x) { return x === '1'; }, w: function (v) { return v ? '1' : '0'; } },
+    fs:    { k: 'la_fsz',   r: function (x) { var n = parseInt(x == null ? '2' : x, 10); return isNaN(n) ? 2 : Math.max(0, Math.min(4, n)); }, w: function (v) { return String(v); } },
+    save:  { k: 'la_save',  r: function (x) { return x === '1'; }, w: function (v) { return v ? '1' : '0'; } },
+    anim:  { k: 'la_anim',  r: function (x) { return x !== '0'; }, w: function (v) { return v ? '1' : '0'; } },
+    glass: { k: 'la_glass', r: function (x) { return x !== '0'; }, w: function (v) { return v ? '1' : '0'; } },
+    glow:  { k: 'la_glow',  r: function (x) { return x !== '0'; }, w: function (v) { return v ? '1' : '0'; } }
+  };
+  var PKEY = {}; for (var pk in PREF) PKEY[PREF[pk].k] = pk;
+  MZ.prefs = function () { var o = {}; for (var k in PREF) o[k] = PREF[k].r(get(PREF[k].k)); return o; };
+  /* классы корня экрана: тёплый оттенок, цвет, энергосбережение (без анимаций, стекла и свечения) */
+  function prefClass(st) {
+    var p = MZ.prefs(), v = function (k) { return st && k in st ? st[k] : p[k]; };
+    var save = v('save');
+    return (v('warm') ? ' mz-w' : '') + (v('acc') === 'o' ? ' mz-o' : v('acc') === 'v' ? ' mz-v' : '')
+      + (save || !v('anim') ? ' mz-s' : '') + (save || !v('glass') ? ' mz-ng' : '') + (save || !v('glow') ? ' mz-nglow' : '');
+  }
+  /* каждый экран (из макета) получает настройки при создании и ставит классы по ним — до первой отрисовки */
+  MZ.prepare = function (C) {
+    var P = C && C.prototype; if (!P || P.__mzp) return C; P.__mzp = true;
+    var pr = P.prefRead, pc = P.prefCls;
+    P.prefRead = function () { return Object.assign(pr ? pr.call(this) : {}, MZ.prefs()); };
+    P.prefCls = function (st) { return (pc ? pc.call(this, st) : '').replace(/ mz-(s|ng|nglow|w|o|v)(?![\w-])/g, '') + prefClass(st); };
+    return C;
+  };
   var lastAW = null;
   function applyAttrs() {
-    var w = get('la_warm') === '1';
-    var aw = (get('la_acc') || 'b') + (w ? 'w' : '');
+    var p = MZ.prefs(), aw = p.acc + (p.warm ? 'w' : '');
     /* чертежи живых доказательств следят за data-theme: при смене цвета или тёплого оттенка — тоже перерисовать */
     if (lastAW !== null && lastAW !== aw) setTimeout(function () { H.setAttribute('data-theme', H.getAttribute('data-theme') || 'dusk'); }, 0);
     lastAW = aw;
-    if (w) H.setAttribute('data-warm', '1'); else H.removeAttribute('data-warm');
-    var a = get('la_acc'); H.setAttribute('data-acc', /^[bov]$/.test(a || '') ? a : 'b');
-    var sv = get('la_save') === '1', an = get('la_anim') !== '0';
-    if (sv) H.setAttribute('data-save', '1'); else H.removeAttribute('data-save');
-    H.setAttribute('data-motion', (sv || !an) ? 'calm' : 'full');
+    if (p.warm) H.setAttribute('data-warm', '1'); else H.removeAttribute('data-warm');
+    H.setAttribute('data-acc', p.acc);
+    H.setAttribute('data-fsz', String(p.fs));
+    if (p.save) H.setAttribute('data-save', '1'); else H.removeAttribute('data-save');
+    H.setAttribute('data-glass', p.save || !p.glass ? '0' : '1');
+    H.setAttribute('data-glow', p.save || !p.glow ? '0' : '1');
+    H.setAttribute('data-motion', (p.save || !p.anim) ? 'calm' : 'full');
   }
+  MZ.applyAttrs = applyAttrs;
   MZ.setTh = function (t, mode) {
     var v = t === 'd' ? 'paper' : 'dusk';
     put('la_theme', v);
@@ -45,14 +74,34 @@
     if (H.getAttribute('data-theme') !== v) H.setAttribute('data-theme', v);
     paintBars();
   };
-  /* после каждой отрисовки экрана: тема из состояния экрана → вся страница */
+  /* после каждой отрисовки экрана. Экран, который сам сменил тему или настройку, записывает её
+     и сразу передаёт остальным экранам страницы (например, странице под «Настройками»);
+     отставший экран подтягивается к записанному. */
+  var live = [];
+  function snap(st) { var o = { th: st.th, mode: st.mode }; for (var k in PREF) if (k in st) o[k] = st[k]; return o; }
+  function fresh(inst) {
+    var st = inst.state; if (!st || inst.__dead) return;
+    var p = MZ.prefs(), u = {}, d = false, t = MZ.th(), m = MZ.mode();
+    if ('th' in st && st.th !== t) { u.th = t; d = true; }
+    if ('mode' in st && st.mode !== m) { u.mode = m; d = true; }
+    for (var k in p) if (st[k] !== p[k]) { u[k] = p[k]; d = true; }
+    if (d) { inst.__last = snap(Object.assign({}, st, u)); inst.setState(u); }
+  }
+  MZ.refreshAll = function (src) { live.forEach(function (x) { if (x !== src) fresh(x); }); };
   MZ.sync = function (inst) {
-    var st = inst && inst.state; if (!st) return;
-    if (st.th && st.th !== MZ.th()) MZ.setTh(st.th, st.mode);
-    else if (st.mode && (st.mode === 'a') !== (get('la_tmode') === 'auto')) MZ.setTh(st.th, st.mode);
+    var st = inst && inst.state; if (!st) { applyAttrs(); return; }
+    var last = inst.__last, now = snap(st), changed = false;
+    if (last) {
+      /* тему сменил сам экран (луна/солнце, «Настройки»): записать; «Как в системе» сохраняется, только если экран его и выбрал */
+      if (now.th && (now.th !== last.th || (now.mode && now.mode !== last.mode)) && (now.th !== MZ.th() || (now.mode && now.mode !== MZ.mode()))) {
+        MZ.setTh(now.th, now.mode || now.th); changed = true;
+      }
+      for (var k in PREF) if (k in now && now[k] !== last[k]) { put(PREF[k].k, PREF[k].w(now[k])); changed = true; }
+    }
+    inst.__last = now;
     applyAttrs();
+    if (changed) MZ.refreshAll(inst);
   };
-
   /* ── адреса ── */
   var URL = {
     Main: 'index.html', Menu: 'index.html', Desktop: 'index.html',
@@ -248,15 +297,34 @@
   var app, cur = null, curKind = null, spec = null, deskMQ = window.matchMedia ? matchMedia('(min-width: 900px)') : null;
   function wrap(inst) {
     var r = inst.__render;
-    inst.__render = function () { r(); MZ.sync(inst); };
-    /* тема поменялась на другой странице/вкладке */
+    inst.__render = function () { r(); if (!inst.__dead) MZ.sync(inst); };
+    /* экран только что отрисован с этим состоянием — от него и считаем изменения */
+    if (inst.state) inst.__last = snap(inst.state);
+    live.push(inst);
+    Promise.resolve().then(function () { fresh(inst); });
+    /* тема или настройки поменялись в другой вкладке */
     inst.__onStore = function (e) {
-      if (!e || (e.key !== 'la_theme' && e.key !== 'la_tmode')) return;
-      var t = MZ.th(); if (inst.state.th !== t) inst.setState({ th: t, mode: MZ.mode() });
+      if (!e || !(e.key === 'la_theme' || e.key === 'la_tmode' || PKEY[e.key])) return;
+      if (e.key === 'la_theme' || e.key === 'la_tmode') rereadTheme();
+      applyAttrs(); fresh(inst);
     };
     addEventListener('storage', inst.__onStore);
     return inst;
   }
+  function unwrap(inst) {
+    if (!inst) return;
+    inst.__dead = true; removeEventListener('storage', inst.__onStore);
+    var i = live.indexOf(inst); if (i >= 0) live.splice(i, 1);
+    window.mzUnmount(inst);
+  }
+  /* тема из localStorage → <html> (страница вернулась из кэша «назад», вкладка снова видна, сменили в другой вкладке) */
+  function rereadTheme() {
+    var v = get('la_theme') === 'paper' ? 'paper' : 'dusk';
+    if (get('la_tmode') === 'auto' && window.matchMedia) v = matchMedia('(prefers-color-scheme: light)').matches ? 'paper' : 'dusk';
+    if (H.getAttribute('data-theme') !== v) H.setAttribute('data-theme', v);
+    paintBars();
+  }
+  MZ.reread = function () { rereadTheme(); applyAttrs(); live.forEach(fresh); };
   /* ── адрес внутри страницы семестра: #bN, #prep, #q28, #t14 … ── */
   MZ.route = function () {
     var h = (location.hash || '').replace(/^#/, ''), m;
@@ -276,10 +344,10 @@
     var s = pick(kind);
     if (cur) {
       var sc = app.querySelector('.mz-sc'); if (sc && cur.__key) memo[cur.__key] = sc.scrollTop;
-      removeEventListener('storage', cur.__onStore); window.mzUnmount(cur); cur = null;
+      unwrap(cur); cur = null;
     }
     app.className = 'mz-' + (s[5] || kind);
-    cur = wrap(window.mzMount(app, s[0], s[1], s[2] || {}));
+    cur = wrap(window.mzMount(app, s[0], MZ.prepare(s[1]), s[2] || {}));
     cur.__key = kind + ':' + (s[3] || s[0]);
     curKind = kind;
     MZ.sync(cur);
@@ -303,10 +371,11 @@
     /* «Как в системе»: следуем за системой */
     var sys = window.matchMedia ? matchMedia('(prefers-color-scheme: light)') : null;
     if (sys) {
-      var onSys = function () { if (get('la_tmode') !== 'auto') return; var t = sys.matches ? 'd' : 'n'; MZ.setTh(t, 'a'); if (cur) cur.setState({ th: t }); if (set) set.setState({ th: t }); };
+      var onSys = function () { if (get('la_tmode') !== 'auto') return; MZ.setTh(sys.matches ? 'd' : 'n', 'a'); MZ.reread(); };
       if (sys.addEventListener) sys.addEventListener('change', onSys); else if (sys.addListener) sys.addListener(onSys);
     }
-    addEventListener('pageshow', function (e) { if (e && e.persisted && cur) { var t = MZ.th(); cur.setState(Object.assign({ th: t }, cur.prefRead ? cur.prefRead() : {})); } });
+    addEventListener('pageshow', function (e) { if (e && e.persisted) MZ.reread(); });
+    D.addEventListener('visibilitychange', function () { if (!D.hidden) MZ.reread(); });
     paintBars();
   };
   /* «назад» внутри страницы: если предыдущий адрес — тот, куда идём, то по истории (жест «назад» работает так же) */
@@ -328,7 +397,7 @@
     if (curKind === 'desk' && cur && cur.state && 'set' in cur.state) { cur.setState({ set: true }); return; }
     if (!over) { over = D.createElement('div'); over.id = 'mz-over'; over.className = 'mz-phone'; D.body.appendChild(over); }
     if (set) return;
-    set = wrap(window.mzMount(over, MZ.settingsSpec[0], MZ.settingsSpec[1], {}));
+    set = wrap(window.mzMount(over, MZ.settingsSpec[0], MZ.prepare(MZ.settingsSpec[1]), {}));
     over.classList.remove('out'); void over.offsetWidth; over.classList.add('in');
     if (where === 'about') setTimeout(function () { var sc = over.querySelector('.mz-sc'); if (sc) sc.scrollTop = sc.scrollHeight; }, 60);
     if (cur && cur.state && cur.state.menu) cur.setState({ menu: false });
@@ -337,15 +406,53 @@
     if (!set) return;
     over.classList.remove('in'); over.classList.add('out');
     var s = set; set = null;
-    setTimeout(function () { removeEventListener('storage', s.__onStore); window.mzUnmount(s); over.classList.remove('out');
-      /* экран под настройками перечитывает тему и цвета */
-      if (cur) cur.setState(Object.assign({ th: MZ.th(), mode: MZ.mode() }, cur.prefRead ? cur.prefRead() : {})); }, 380);
+    /* экран под настройками уже получил тему и настройки в момент выбора; на всякий случай — сверка */
+    if (cur) fresh(cur);
+    setTimeout(function () { unwrap(s); over.classList.remove('out'); }, H.getAttribute('data-motion') === 'calm' ? 0 : 380);
   };
   /* ссылки «#settings» открывают настройки */
+  /* Если экран сам ведёт по ссылке после анимации иконки (шестерёнка крутится ≈0,46 с), он отменяет
+     переход и потом нажимает ссылку ещё раз — тогда и открываем. */
   D.addEventListener('click', function (e) {
     var a = e.target && e.target.closest ? e.target.closest('a[href="#settings"]') : null;
-    if (!a) return; e.preventDefault(); MZ.openSettings(a.getAttribute('data-to'));
-  }, true);
+    if (!a || e.defaultPrevented) return; e.preventDefault(); MZ.openSettings(a.getAttribute('data-to'));
+  });
+  /* установленное приложение на iPhone: WebKit иногда укорачивает окно на высоту строки состояния (≈59 pt) —
+     сразу или после первой клавиатуры, — и нижняя панель «всплывает», а снизу остаётся пустая полоса.
+     Высоту экрана задаём сами: полный экран в текущей ориентации (класс mz-sa ставит скрипт в <head>). */
+  if (H.classList.contains('mz-sa')) {
+    var fitH = function () {
+      var ls = innerWidth > innerHeight, sh = ls ? Math.min(screen.width, screen.height) : Math.max(screen.width, screen.height);
+      var mh = Math.max(innerHeight, sh);
+      H.style.setProperty('--mz-h', mh + 'px'); H.style.setProperty('--mz-gap', (mh - innerHeight) + 'px');
+    };
+    addEventListener('resize', fitH); addEventListener('orientationchange', function () { setTimeout(fitH, 300); });
+    /* после клавиатуры — пересчитать раскладку (WebKit заново меряет окно, когда приложение на миг скрывается и показывается) */
+    D.addEventListener('focusout', function (e) {
+      var t = e.target; if (!t || !/^(INPUT|TEXTAREA)$/.test(t.tagName)) return;
+      setTimeout(function () {
+        fitH(); var a = D.getElementById('mz-app'); if (!a) return;
+        var sc = a.querySelectorAll('.mz-sc'), ys = []; for (var i = 0; i < sc.length; i++) ys.push(sc[i].scrollTop);
+        a.style.display = 'none'; void a.offsetHeight; a.style.display = '';
+        for (var j = 0; j < sc.length; j++) sc[j].scrollTop = ys[j];
+      }, 160);
+    });
+  }
+  /* iPhone: без обработчика касаний Safari не показывает нажатие (:active) — кнопки не «проседают» */
+  try { D.addEventListener('touchstart', function () {}, { passive: true }); } catch (e) {}
+  /* смена темы «каплей» — только когда анимации включены */
+  if (D.startViewTransition && !D.__mzvt) {
+    D.__mzvt = true;
+    var svt = D.startViewTransition;
+    D.startViewTransition = function (cb) {
+      if (H.getAttribute('data-motion') === 'calm') {
+        var r; try { r = cb && cb(); } catch (x) {}
+        var pr = Promise.resolve(r).then(function () {});
+        return { finished: pr, ready: pr, updateCallbackDone: pr, skipTransition: function () {} };
+      }
+      return svt.call(D, cb);
+    };
+  }
   addEventListener('keydown', function (e) { if (e.key === 'Escape' && set) MZ.closeSettings(); });
   addEventListener('popstate', function () { if (set) MZ.closeSettings(); });
 

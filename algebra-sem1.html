@@ -4,7 +4,7 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>MoziHelper — 1 семестр</title>
-<script id="mz-init">(function(){var h=document.documentElement,L=window.localStorage;function g(k){try{return L.getItem(k)}catch(e){return null}}function s(k,v){try{L.setItem(k,v)}catch(e){}}try{if(g('la_mz')!=='1'){var f={s:'1',m:'2',l:'3',xl:'4'}[g('la_fs')||'m']||'2';if(g('la_fsz')===null)s('la_fsz',f);if(g('la_acc')===null)s('la_acc','b');if(g('la_anim')===null&&g('la_motion')==='calm')s('la_anim','0');s('la_mz','1');}var t=g('la_theme')==='paper'?'paper':'dusk';if(g('la_tmode')==='auto'&&window.matchMedia)t=matchMedia('(prefers-color-scheme: light)').matches?'paper':'dusk';h.setAttribute('data-theme',t);h.setAttribute('data-mz','1');var a=g('la_acc');h.setAttribute('data-acc',/^[bov]$/.test(a||'')?a:'b');if(g('la_warm')==='1')h.setAttribute('data-warm','1');var sv=g('la_save')==='1',an=g('la_anim')!=='0';if(sv)h.setAttribute('data-save','1');h.setAttribute('data-motion',(sv||!an)?'calm':'full');}catch(e){h.setAttribute('data-theme','dusk');}})();</script>
+<script id="mz-init">(function(){var h=document.documentElement,L=window.localStorage;function g(k){try{return L.getItem(k)}catch(e){return null}}function s(k,v){try{L.setItem(k,v)}catch(e){}}try{if(g('la_mz')!=='1'){var f={s:'1',m:'2',l:'3',xl:'4'}[g('la_fs')||'m']||'2';if(g('la_fsz')===null)s('la_fsz',f);if(g('la_acc')===null)s('la_acc','b');if(g('la_anim')===null&&g('la_motion')==='calm')s('la_anim','0');s('la_mz','1');}var t=g('la_theme')==='paper'?'paper':'dusk';if(g('la_tmode')==='auto'&&window.matchMedia)t=matchMedia('(prefers-color-scheme: light)').matches?'paper':'dusk';h.setAttribute('data-theme',t);h.setAttribute('data-mz','1');var a=g('la_acc');h.setAttribute('data-acc',/^[bov]$/.test(a||'')?a:'b');if(g('la_warm')==='1')h.setAttribute('data-warm','1');var sv=g('la_save')==='1',an=g('la_anim')!=='0';if(sv)h.setAttribute('data-save','1');h.setAttribute('data-motion',(sv||!an)?'calm':'full');h.setAttribute('data-glass',(sv||g('la_glass')==='0')?'0':'1');h.setAttribute('data-glow',(sv||g('la_glow')==='0')?'0':'1');if(/iPhone|iPod/.test(navigator.userAgent)&&(navigator.standalone||(window.matchMedia&&matchMedia('(display-mode: standalone)').matches))){var ls=innerWidth>innerHeight,sh=ls?Math.min(screen.width,screen.height):Math.max(screen.width,screen.height);var mh=Math.max(innerHeight,sh);h.classList.add('mz-sa');h.style.setProperty('--mz-h',mh+'px');h.style.setProperty('--mz-gap',(mh-innerHeight)+'px');}}catch(e){h.setAttribute('data-theme','dusk');}})();</script>
 <style>
 body{margin:0}
 a{color:inherit;text-decoration:none}
@@ -258,11 +258,20 @@ html,body{margin:0;padding:0;height:100%;overflow:hidden;overscroll-behavior:non
 html{background:#0b0b0d}html[data-theme="paper"]{background:#f2f2f7}
 html[data-warm="1"][data-theme="dusk"]{background:#14100c}html[data-warm="1"][data-theme="paper"]{background:#f4ecdd}
 #mz-app,#mz-over{position:fixed;inset:0}
+html.mz-sa,html.mz-sa body{height:var(--mz-h,100%)}
+html.mz-sa #mz-app,html.mz-sa #mz-over{bottom:auto;height:var(--mz-h,100%)}
+html.mz-sa .mozi-app{bottom:calc(14px + env(safe-area-inset-bottom,0px) - var(--mz-gap,0px))}
+html.mz-sa .mz-app-toast{bottom:calc(40px + env(safe-area-inset-bottom,0px) - var(--mz-gap,0px))}
 #mz-app>div,#mz-over>div{width:100%!important;height:100%!important;min-height:0!important}
 #mz-over{z-index:60;visibility:hidden;transform:translateX(100%)}
 #mz-over.in{visibility:visible;transform:none;transition:transform .44s cubic-bezier(.22,1,.36,1)}
 #mz-over.out{visibility:visible;transform:translateX(100%);transition:transform .36s cubic-bezier(.4,0,.7,1)}
 html[data-motion="calm"] #mz-over{transition:none!important}
+html[data-motion="calm"] .mozi-app,html[data-motion="calm"] .mz-app-toast{transition:none!important}
+html[data-glass="0"] .mozi-app,html[data-glass="0"] .mz-app-toast{-webkit-backdrop-filter:none!important;backdrop-filter:none!important}
+html[data-glass="0"][data-theme="dusk"] .mozi-app,html[data-glass="0"][data-theme="dusk"] .mz-app-toast{background:#1c1c1e!important}
+html[data-glass="0"][data-theme="paper"] .mozi-app,html[data-glass="0"][data-theme="paper"] .mz-app-toast{background:#ffffff!important}
+.mz-ng [style*="backdrop-filter"]{-webkit-backdrop-filter:none!important;backdrop-filter:none!important}
 /* телефон: вырез и полоска «домой» */
 .mz-phone>div>.mz-sc{box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
 .mz-phone>div>div[style*="top: 14px"]{top:calc(14px + env(safe-area-inset-top,0px))!important}
@@ -1146,6 +1155,7 @@ html[data-acc="o"]{--mzb-fill:#d63a14}html[data-acc="v"]{--mzb-fill:#e8307a}
 <script src="mozi-app.js"></script>
 <script>
 const SEM = 1, NT = 66;
+MZ.sem = SEM;
 window.MZT = ["Предмет алгебры. Идея линейности в математике. Модельные задачи алгебры: разрешимость уравнений в радикалах, состояния многоатомной молекулы, кодирование сообщения", "Задача линейного программирования, её математическая и экономическая формулировка", "Экономическая модель В. Леонтьева", "Множества. Операции с множествами", "Отображения. Виды отображений", "Произведение отображений. Теорема об ассоциативности композиции отображений (с доказательством)", "Обратное отображение. Теорема о существовании обратного отображения. Теоремы о биективности отображений конечных множеств", "Понятие перестановки. Перестановка как группа элементов. Независимый цикл длины l, транспозиция. Порядок перестановки. Теорема о разложении перестановки в произведение циклов. Теорема о разложении перестановки на транспозиции", "Теорема о знаке перестановки. Чётные и нечётные перестановки. Правила определения знака перестановки", "Понятие матрицы. Размер матрицы. Элементы матрицы. Вектор как матрица. Главная диагональ. Равные матрицы. Квадратная, диагональная, единичная, нулевая, треугольная матрицы. Ступенчатая матрица. Транспонированная матрица. Вычисление матрицы, транспонированной к произведению матриц", "Действия с матрицами", "Определение СЛАУ. Матричная форма записи СЛАУ. Расширенная матрица СЛАУ. Классификация СЛАУ", "Эквивалентность СЛАУ. Ступенчатая СЛАУ и ступенчатая матрица. Элементарные преобразования СЛАУ", "Теоремы об эквивалентных СЛАУ", "Линейная комбинация векторов. Линейная оболочка системы векторов", "Линейно зависимые и линейно независимые системы векторов. Теорема о линейно зависимых и линейно независимых системах", "Понятие базиса. Лемма о линейно независимой системе и базисе. Теорема о базисе", "Размерность линейной оболочки. Два подхода к определению базиса: через линейно независимые и через порождающие системы", "Формулировка условия совместности СЛАУ с помощью линейной комбинации столбцов матрицы СЛАУ", "Пространства строк и столбцов матрицы. Вертикальный и горизонтальный ранг матрицы. Сохранение вертикального и горизонтального ранга матрицы при элементарных преобразованиях. Определение ранга матрицы. Теорема о вычислении ранга матрицы её приведением к ступенчатому виду. Свойства ранга матрицы", "Теорема Кронекера–Капелли. Теорема об определённости СЛАУ", "Обратная матрица. Невырожденная матрица. Теорема о связи обратимости и невырожденности матрицы", "Вычисление матрицы, обратной к произведению невырожденных матриц. Алгоритм нахождения обратной матрицы с помощью элементарных преобразований строк. Алгоритм PQ-приведения матрицы к нормальному виду", "Теорема о связи размерностей пространства решений ОСЛАУ и ранга матрицы СЛАУ. Фундаментальная система решений ОСЛАУ. Общее решение неоднородной СЛАУ", "Схема исследования произвольной СЛАУ", "Метод Гаусса решения СЛАУ", "Понятие определителя (5 подходов)", "Свойства определителей (с доказательствами)", "Минор, алгебраическое дополнение. Вычисление определителя матрицы разложением по элементам строки или столбца", "Формулы для вычисления определителей 2×2 и 3×3. Правило треугольников. Использование специальных приёмов для вычисления определителей: метод рекуррентных соотношений, мультипликативность определителя", "Вычисление определителя матрицы приведением её к треугольному виду. Метод элементарных преобразований", "Вычисление обратной матрицы с помощью союзной матрицы", "Теорема Крамера", "Минор k-го порядка. Окаймляющий минор. Метод окаймляющих миноров. Теорема о минорном ранге матрицы", "Методы вычисления ранга матрицы", "Применение определителей к решению произвольной СЛАУ. Главные и свободные переменные. Базисный минор", "Понятие векторного пространства. Примеры векторных пространств. Теорема о дополнении до базиса", "Координаты вектора в данном базисе. Матрица перехода. Теорема о преобразовании координат вектора при переходе к новому базису (с доказательством)", "Сумма подпространств. Теорема о размерности суммы подпространств. Прямая сумма подпространств. Условие, при котором сумма подпространств является прямой. Теорема о размерности прямой суммы подпространств", "Полилинейное отображение, полилинейная форма. Симметричная и кососимметричная полилинейная форма (с примерами)", "Билинейная форма. Свойства билинейной формы. Симметричная и кососимметричная билинейная форма (с примерами)", "Матрица билинейной формы. Ранг билинейной формы. Теорема об изменении матрицы билинейной формы при переходе к новому базису (с доказательством)", "Квадратичная форма. Матрица квадратичной формы. Ранг квадратичной формы. Биекция между симметричными билинейными и квадратичными формами", "Диагональный вид квадратичной формы. Диагональный вид билинейной формы. Теорема о приведении квадратичной формы к диагональному виду", "Метод Лагранжа приведения квадратичной формы к диагональному виду", "Нормальный вид квадратичной формы. Приведение квадратичной формы к нормальному виду", "Закон инерции квадратичных форм", "Классификация квадратичных форм (с примерами)", "Угловые миноры матрицы квадратичной формы. Критерий Сильвестра положительной определённости квадратичной формы. Теорема об отрицательной определённости квадратичной формы", "Понятие линейного отображения. Ядро и образ линейного отображения. Свойства ядра и образа линейного отображения", "Матрица линейного отображения. Теорема о связи матриц с линейными отображениями. Теорема об изменении матрицы линейного отображения при смене базисов (с доказательством). Следствие об изменении матрицы линейного оператора при переходе к новому базису", "Теорема о размерности образа произведения линейных отображений. Теорема о размерности ядра и образа линейного отображения", "Понятие линейного оператора. Примеры линейных операторов", "Аннулирующий и минимальный многочлен линейного оператора (с примерами). Теорема о существовании минимального многочлена линейного оператора. Нильпотентный линейный оператор (с примерами)", "Инвариантное подпространство линейного оператора. Теорема о клеточно-диагональном виде матрицы линейного оператора", "Собственный вектор и собственное значение линейного оператора. Собственное подпространство. Геометрическая кратность собственного значения", "Условие существования собственных векторов линейного оператора. Характеристический многочлен, характеристическое уравнение. Характеристические многочлены подобных матриц. Алгебраическая кратность собственного значения линейного оператора, её оценка через геометрическую кратность", "Спектр линейного оператора. Простой спектр. Свойство собственных векторов, относящихся к различным собственным значениям", "Диагонализируемость линейного оператора. Достаточное условие диагонализируемости. Необходимое и достаточное условие диагонализируемости. Теорема о существовании инвариантных подпространств линейного оператора, действующего на векторном пространстве V над ℝ", "Евклидово векторное пространство. Скалярное произведение. Вычисление скалярного произведения векторов из ℝⁿ и ℝ³. Свойства скалярного произведения", "Норма вектора. Вычисление нормы вектора из ℝⁿ и ℝ³. Неравенство Коши–Буняковского (с доказательством). Запись неравенства для стандартного скалярного произведения", "Угол между векторами. Ортогональность векторов. Теорема Пифагора и неравенство треугольника (с доказательствами)", "Ортогональный и ортонормированный базисы. Теорема о связи ортогональности и линейной независимости системы векторов. Теорема о существовании ортонормированного базиса", "Проекция вектора на подпространство. Ортогональное дополнение к вектору и к подпространству", "Процесс ортогонализации Грама–Шмидта", "Разложение пространства в прямую сумму ортогональных подпространств. Ортогональная проекция и ортогональная составляющая. Алгоритм нахождения ортогональной проекции и ортогональной составляющей"];
 window.MZCH = [["Введение", 1, 3], ["I · Введение в алгебру", 4, 9], ["II · Матрицы", 10, 26], ["III · Определители", 27, 36], ["IV · Векторные пространства", 37, 39], ["V · Билинейные и квадратичные формы", 40, 49], ["VI · Линейные операторы", 50, 59], ["VII · Евклидовы пространства", 60, 66]];
 window.MZQN = {"1": 15, "2": 15, "3": 15, "4": 15, "5": 15, "6": 15, "7": 15, "8": 15, "9": 15, "10": 15, "11": 15, "12": 15, "13": 15, "14": 15, "15": 15, "16": 15, "17": 15, "18": 15, "19": 15, "20": 15, "21": 15, "22": 15, "23": 15, "24": 15, "25": 15, "26": 15, "27": 15, "28": 15, "29": 15, "30": 15, "31": 15, "32": 15, "33": 15, "34": 15, "35": 15, "36": 15, "37": 15, "38": 15, "39": 15, "40": 15, "41": 15, "42": 15, "43": 15, "44": 15, "45": 15, "46": 15, "47": 15, "48": 15, "49": 15, "50": 15, "51": 15, "52": 15, "53": 15, "54": 15, "55": 15, "56": 15, "57": 15, "58": 15, "59": 15, "60": 15, "61": 15, "62": 15, "63": 15, "64": 15, "65": 15, "66": 15};
@@ -1184,7 +1194,7 @@ MZ.urls({ Tickets: '#', DesktopTk: '#', Ticket: '#', Prep: '#prep', DeskPrep: '#
 window.MZC_list = (function () {
 
 class Component extends DCLogic {
-  constructor(props) { super(props); this.state = Object.assign({ th: MZ.th(), f: 'all', q: '', known: MZ.knownList(1), sc: false, la: 0, tab: 0, sq: 0, toast: '' }, this.prefRead()); }
+  constructor(props) { super(props); this.state = Object.assign({ th: MZ.th(), f: 'all', q: '', known: MZ.knownList(MZ.sem || 1), sc: false, la: 0, tab: 0, sq: 0, toast: '' }, this.prefRead()); }
   prefRead() { const g = (k, d) => { try { const x = localStorage.getItem(k); return x === null ? d : x; } catch (e) { return d; } };
     return { acc: g('la_acc', 'b'), warm: g('la_warm', '0') === '1', fs: Math.max(0, Math.min(4, parseInt(g('la_fsz', '2'), 10) || 0)) }; }
   prefSave(k, x) { try { localStorage.setItem(k, String(x)); } catch (e) {} }
@@ -1304,7 +1314,7 @@ class Component extends DCLogic {
 window.MZC_dtk = (function () {
 
 class Component extends DCLogic {
-  constructor(props) { super(props); this.state = Object.assign({ th: MZ.th(), mode: MZ.mode(), hit: null, rsq: 0, rtmp: -1, set: false, toast: '', known: MZ.knownList(1), conf: false, upd: 0, n: 0, f: 'all', q: '', la: 0, pan: true, sc: 0, dir: 0, rp: 0, sec: 0, toc: [], ready: false, po: {}, npf: 0, pfo: 0 }, this.prefRead()); }
+  constructor(props) { super(props); this.state = Object.assign({ th: MZ.th(), mode: MZ.mode(), hit: null, rsq: 0, rtmp: -1, set: false, toast: '', known: MZ.knownList(MZ.sem || 1), conf: false, upd: 0, n: 0, f: 'all', q: '', la: 0, pan: true, sc: 0, dir: 0, rp: 0, sec: 0, toc: [], ready: false, po: {}, npf: 0, pfo: 0 }, this.prefRead()); }
   prefRead() { const g = (k, d) => { try { const x = localStorage.getItem(k); return x === null ? d : x; } catch (e) { return d; } };
     return { acc: g('la_acc', 'b'), warm: g('la_warm', '0') === '1', fs: Math.max(0, Math.min(4, parseInt(g('la_fsz', '2'), 10) || 0)),
       save: g('la_save', '0') === '1', anim: g('la_anim', '1') === '1', glass: g('la_glass', '1') === '1', glow: g('la_glow', '1') === '1' }; }
@@ -1416,10 +1426,10 @@ class Component extends DCLogic {
     v.tapUpd = () => { this.play('upd'); this.setState({ upd: 1 }); MZ.checkUpdate((r) => { if (!this.dead) this.setState({ upd: r === 'new' ? 3 : r === 'off' ? 4 : 2 }); }); };
     v.updLabel = st.upd === 1 ? 'Проверяю обновления…' : st.upd === 2 ? 'У вас последняя версия · ' + MZ.version : st.upd === 3 ? 'Нашлась новая версия — загружаю' : st.upd === 4 ? 'Нет связи — попробуйте позже' : 'Загрузить свежую версию'; v.updOk = st.upd === 2 ? '1' : '0';
     v.knLabel = MZ.knowLabel();
-    v.conf = st.conf; v.confText = 'Снимутся все ' + st.known.length + ' отметок 1 семестра. Отменить это нельзя.';
-    v.askReset = () => { this.play('trash'); if (st.known.length) this.setState({ conf: true }); };
+    v.conf = st.conf; const kn0 = MZ.known(1) + MZ.known(2); v.confText = ((k) => 'Будет снято ' + k + ' ' + (k % 10 === 1 && k % 100 !== 11 ? 'отметка' : (k % 10 >= 2 && k % 10 <= 4 && (k % 100 < 10 || k % 100 >= 20)) ? 'отметки' : 'отметок') + ' в 1 и 2 семестре. Прочитанное останется.')(kn0);
+    v.askReset = () => { this.play('trash'); if (kn0) this.setState({ conf: true }); else this.say('Отметок «Знаю» пока нет'); };
     v.cancelReset = () => this.setState({ conf: false });
-    v.doReset = () => { this.setState({ conf: false, known: [] }); this.say('Отметки «Знаю» сброшены'); };
+    v.doReset = () => { MZ.resetKnow(); this.setState({ conf: false, known: MZ.knownList(MZ.sem || 1) }); this.say('Отметки «Знаю» сброшены'); };
     v.toast = st.toast; v.toastOn = !!st.toast;
     const T = MZT, CH = MZCH, cn = st.n;
     // ----- список -----
@@ -1763,7 +1773,7 @@ class Component extends DCLogic {
   componentDidMount() { this.prefListen(); const r0 = this.__render; this.__render = () => { r0(); this.post(); };
     MZ.load('tasks-sem' + SEM + '.js').then(() => { if (this.dead) return; const TS = TASK_SECTIONS, TA = (typeof TASKS_SEM1 !== 'undefined') ? TASKS_SEM1 : TASKS_SEM2;
       let k = 0, y = null; TS.forEach((s, si) => s.types.forEach((t) => { k++; if (k === this.props.n) y = { i: k, id: t.id, no: SEM === 1 ? t.no : k, title: t.title, sec: si, s: s }; }));
-      this.Y = y; this.T = y ? TA.filter((t) => t.type === y.id) : []; if (this.state.ti >= this.T.length) this.state.ti = 0; this.setState({ ok: true }); }, () => { if (!this.dead) MZ.toast('Нет связи — задачи не загрузились'); });
+      this.Y = y; this.T = y ? TA.filter((t) => t.type === y.id) : []; this.setState(this.state.ti >= this.T.length ? { ok: true, ti: 0 } : { ok: true }); }, () => { if (!this.dead) MZ.toast('Нет связи — задачи не загрузились'); });
     MZ.mj(); }
   componentWillUnmount() { this.dead = true; this.prefStop(); }
   post() { const t = this.T && this.T[this.state.ti]; if (!t) return; const todo = [];
@@ -1862,7 +1872,7 @@ class Component extends DCLogic {
 window.MZC_ddemo = (function () {
 
 class Component extends DCLogic {
-  constructor(props) { super(props); this.state = Object.assign({ th: MZ.th(), mode: MZ.mode(), hit: null, rsq: 0, rtmp: -1, set: false, toast: '', known: [1, 2, 3, 4, 5, 6, 9, 10, 11, 12, 13, 14, 15, 16, 17, 19, 21, 22, 25, 26, 27, 29, 30, 32, 33], conf: false, upd: 0, dsem: 1, la: 0 }, this.prefRead()); }
+  constructor(props) { super(props); this.state = Object.assign({ th: MZ.th(), mode: MZ.mode(), hit: null, rsq: 0, rtmp: -1, set: false, toast: '', known: MZ.knownList(MZ.sem || 1), conf: false, upd: 0, dsem: 1, la: 0 }, this.prefRead()); }
   prefRead() { const g = (k, d) => { try { const x = localStorage.getItem(k); return x === null ? d : x; } catch (e) { return d; } };
     return { acc: g('la_acc', 'b'), warm: g('la_warm', '0') === '1', fs: Math.max(0, Math.min(4, parseInt(g('la_fsz', '2'), 10) || 0)),
       save: g('la_save', '0') === '1', anim: g('la_anim', '1') === '1', glass: g('la_glass', '1') === '1', glow: g('la_glow', '1') === '1' }; }
@@ -1956,10 +1966,10 @@ class Component extends DCLogic {
     v.tapUpd = () => { this.play('upd'); this.setState({ upd: 1 }); MZ.checkUpdate((r) => { if (!this.dead) this.setState({ upd: r === 'new' ? 3 : r === 'off' ? 4 : 2 }); }); };
     v.updLabel = st.upd === 1 ? 'Проверяю обновления…' : st.upd === 2 ? 'У вас последняя версия · ' + MZ.version : st.upd === 3 ? 'Нашлась новая версия — загружаю' : st.upd === 4 ? 'Нет связи — попробуйте позже' : 'Загрузить свежую версию'; v.updOk = st.upd === 2 ? '1' : '0';
     v.knLabel = MZ.knowLabel();
-    v.conf = st.conf; v.confText = 'Снимутся все ' + st.known.length + ' отметок 1 семестра. Отменить это нельзя.';
-    v.askReset = () => { this.play('trash'); if (st.known.length) this.setState({ conf: true }); };
+    v.conf = st.conf; const kn0 = MZ.known(1) + MZ.known(2); v.confText = ((k) => 'Будет снято ' + k + ' ' + (k % 10 === 1 && k % 100 !== 11 ? 'отметка' : (k % 10 >= 2 && k % 10 <= 4 && (k % 100 < 10 || k % 100 >= 20)) ? 'отметки' : 'отметок') + ' в 1 и 2 семестре. Прочитанное останется.')(kn0);
+    v.askReset = () => { this.play('trash'); if (kn0) this.setState({ conf: true }); else this.say('Отметок «Знаю» пока нет'); };
     v.cancelReset = () => this.setState({ conf: false });
-    v.doReset = () => { this.setState({ conf: false, known: [] }); this.say('Отметки «Знаю» сброшены'); };
+    v.doReset = () => { MZ.resetKnow(); this.setState({ conf: false, known: MZ.knownList(MZ.sem || 1) }); this.say('Отметки «Знаю» сброшены'); };
     v.toast = st.toast; v.toastOn = !!st.toast;
     v.fsB = (SZ[st.fs] - 1) + 'px';
     ['s1', 's2'].forEach((k, i) => { const on = st.dsem === i + 1; v['seg_' + k] = on; v['segc_' + k] = on ? 'var(--ink)' : 'var(--ink2)'; v['segp_' + k] = () => { if (!on) { this.setState({ dsem: i + 1, la: st.la + 1 }); this.prefSave('la_sem', i + 1); } }; });
@@ -1974,7 +1984,7 @@ class Component extends DCLogic {
 window.MZC_dprep = (function () {
 
 class Component extends DCLogic {
-  constructor(props) { super(props); this.state = Object.assign({ th: MZ.th(), mode: MZ.mode(), hit: null, rsq: 0, rtmp: -1, set: false, toast: '', known: [1, 2, 3, 4, 5, 6, 9, 10, 11, 12, 13, 14, 15, 16, 17, 19, 21, 22, 25, 26, 27, 29, 30, 32, 33], conf: false, upd: 0, pane: MZPANE(), vr: MZVR(), rev: {}, tyf: 'all', spin: 0, la: 0, sc: false }, this.prefRead()); }
+  constructor(props) { super(props); this.state = Object.assign({ th: MZ.th(), mode: MZ.mode(), hit: null, rsq: 0, rtmp: -1, set: false, toast: '', known: MZ.knownList(MZ.sem || 1), conf: false, upd: 0, pane: MZPANE(), vr: MZVR(), rev: {}, tyf: 'all', spin: 0, la: 0, sc: false }, this.prefRead()); }
   prefRead() { const g = (k, d) => { try { const x = localStorage.getItem(k); return x === null ? d : x; } catch (e) { return d; } };
     return { acc: g('la_acc', 'b'), warm: g('la_warm', '0') === '1', fs: Math.max(0, Math.min(4, parseInt(g('la_fsz', '2'), 10) || 0)),
       save: g('la_save', '0') === '1', anim: g('la_anim', '1') === '1', glass: g('la_glass', '1') === '1', glow: g('la_glow', '1') === '1' }; }
@@ -2119,10 +2129,10 @@ class Component extends DCLogic {
     v.tapUpd = () => { this.play('upd'); this.setState({ upd: 1 }); MZ.checkUpdate((r) => { if (!this.dead) this.setState({ upd: r === 'new' ? 3 : r === 'off' ? 4 : 2 }); }); };
     v.updLabel = st.upd === 1 ? 'Проверяю обновления…' : st.upd === 2 ? 'У вас последняя версия · ' + MZ.version : st.upd === 3 ? 'Нашлась новая версия — загружаю' : st.upd === 4 ? 'Нет связи — попробуйте позже' : 'Загрузить свежую версию'; v.updOk = st.upd === 2 ? '1' : '0';
     v.knLabel = MZ.knowLabel();
-    v.conf = st.conf; v.confText = 'Снимутся все ' + st.known.length + ' отметок 1 семестра. Отменить это нельзя.';
-    v.askReset = () => { this.play('trash'); if (st.known.length) this.setState({ conf: true }); };
+    v.conf = st.conf; const kn0 = MZ.known(1) + MZ.known(2); v.confText = ((k) => 'Будет снято ' + k + ' ' + (k % 10 === 1 && k % 100 !== 11 ? 'отметка' : (k % 10 >= 2 && k % 10 <= 4 && (k % 100 < 10 || k % 100 >= 20)) ? 'отметки' : 'отметок') + ' в 1 и 2 семестре. Прочитанное останется.')(kn0);
+    v.askReset = () => { this.play('trash'); if (kn0) this.setState({ conf: true }); else this.say('Отметок «Знаю» пока нет'); };
     v.cancelReset = () => this.setState({ conf: false });
-    v.doReset = () => { this.setState({ conf: false, known: [] }); this.say('Отметки «Знаю» сброшены'); };
+    v.doReset = () => { MZ.resetKnow(); this.setState({ conf: false, known: MZ.knownList(MZ.sem || 1) }); this.say('Отметки «Знаю» сброшены'); };
     v.toast = st.toast; v.toastOn = !!st.toast;
     {
     v.navS = 'К экзамену · ' + SEM + ' семестр'; v.semN = SEM;
@@ -2184,7 +2194,7 @@ const MZQZ = {
 
 
 class Component extends DCLogic {
-  constructor(props) { super(props); this.state = Object.assign({ th: MZ.th(), mode: MZ.mode(), hit: null, rsq: 0, rtmp: -1, set: false, toast: '', known: [1, 2, 3, 4, 5, 6, 9, 10, 11, 12, 13, 14, 15, 16, 17, 19, 21, 22, 25, 26, 27, 29, 30, 32, 33], conf: false, upd: 0, qs: null, idx: 0, sel: [], ans: false, res: [], burst: 0, conf: false, qa: 0, err: '' }, this.prefRead()); }
+  constructor(props) { super(props); this.state = Object.assign({ th: MZ.th(), mode: MZ.mode(), hit: null, rsq: 0, rtmp: -1, set: false, toast: '', known: MZ.knownList(MZ.sem || 1), conf: false, upd: 0, qs: null, idx: 0, sel: [], ans: false, res: [], burst: 0, conf: false, qa: 0, err: '' }, this.prefRead()); }
   prefRead() { const g = (k, d) => { try { const x = localStorage.getItem(k); return x === null ? d : x; } catch (e) { return d; } };
     return { acc: g('la_acc', 'b'), warm: g('la_warm', '0') === '1', fs: Math.max(0, Math.min(4, parseInt(g('la_fsz', '2'), 10) || 0)),
       save: g('la_save', '0') === '1', anim: g('la_anim', '1') === '1', glass: g('la_glass', '1') === '1', glow: g('la_glow', '1') === '1' }; }
@@ -2300,10 +2310,10 @@ class Component extends DCLogic {
     v.tapUpd = () => { this.play('upd'); this.setState({ upd: 1 }); setTimeout(() => { if (!this.dead) this.setState({ upd: 2 }); }, 900); };
     v.updLabel = st.upd === 1 ? 'Проверяю обновления…' : st.upd === 2 ? 'У вас последняя версия' : 'Загрузить свежую версию'; v.updOk = st.upd === 2 ? '1' : '0';
     v.knLabel = '1 семестр: знаю ' + st.known.length + ' из 66';
-    v.conf = st.conf; v.confText = 'Снимутся все ' + st.known.length + ' отметок 1 семестра. Отменить это нельзя.';
-    v.askReset = () => { this.play('trash'); if (st.known.length) this.setState({ conf: true }); };
+    v.conf = st.conf; const kn0 = MZ.known(1) + MZ.known(2); v.confText = ((k) => 'Будет снято ' + k + ' ' + (k % 10 === 1 && k % 100 !== 11 ? 'отметка' : (k % 10 >= 2 && k % 10 <= 4 && (k % 100 < 10 || k % 100 >= 20)) ? 'отметки' : 'отметок') + ' в 1 и 2 семестре. Прочитанное останется.')(kn0);
+    v.askReset = () => { this.play('trash'); if (kn0) this.setState({ conf: true }); else this.say('Отметок «Знаю» пока нет'); };
     v.cancelReset = () => this.setState({ conf: false });
-    v.doReset = () => { this.setState({ conf: false, known: [] }); this.say('Отметки «Знаю» сброшены'); };
+    v.doReset = () => { MZ.resetKnow(); this.setState({ conf: false, known: MZ.knownList(MZ.sem || 1) }); this.say('Отметки «Знаю» сброшены'); };
     v.toast = st.toast; v.toastOn = !!st.toast;
     {
     const p = this.props, LV = {"1": ["База", "var(--green)", "var(--greent)"], "2": ["Средний", "#d98a00", "rgba(255,176,32,.16)"], "3": ["Сложный", "var(--red)", "var(--redt)"]};
@@ -2377,7 +2387,7 @@ window.MZC_dtask = (function () {
 
 
 class Component extends DCLogic {
-  constructor(props) { super(props); this.state = Object.assign({ th: MZ.th(), mode: MZ.mode(), hit: null, rsq: 0, rtmp: -1, set: false, toast: '', known: [1, 2, 3, 4, 5, 6, 9, 10, 11, 12, 13, 14, 15, 16, 17, 19, 21, 22, 25, 26, 27, 29, 30, 32, 33], conf: false, upd: 0, ti: Math.max(0, (props.i || 1) - 1), shown: 0, ans: false, ok: false }, this.prefRead()); }
+  constructor(props) { super(props); this.state = Object.assign({ th: MZ.th(), mode: MZ.mode(), hit: null, rsq: 0, rtmp: -1, set: false, toast: '', known: MZ.knownList(MZ.sem || 1), conf: false, upd: 0, ti: Math.max(0, (props.i || 1) - 1), shown: 0, ans: false, ok: false }, this.prefRead()); }
   prefRead() { const g = (k, d) => { try { const x = localStorage.getItem(k); return x === null ? d : x; } catch (e) { return d; } };
     return { acc: g('la_acc', 'b'), warm: g('la_warm', '0') === '1', fs: Math.max(0, Math.min(4, parseInt(g('la_fsz', '2'), 10) || 0)),
       save: g('la_save', '0') === '1', anim: g('la_anim', '1') === '1', glass: g('la_glass', '1') === '1', glow: g('la_glow', '1') === '1' }; }
@@ -2402,7 +2412,7 @@ class Component extends DCLogic {
  const r0 = this.__render; this.__render = () => { r0(); this.post(); };
     MZ.load('tasks-sem' + SEM + '.js').then(() => { if (this.dead) return; const TS = TASK_SECTIONS, TA = (typeof TASKS_SEM1 !== 'undefined') ? TASKS_SEM1 : TASKS_SEM2;
       let k = 0, y = null; TS.forEach((s, si) => s.types.forEach((t) => { k++; if (k === this.props.n) y = { i: k, id: t.id, no: SEM === 1 ? t.no : k, title: t.title, sec: si, s: s }; }));
-      this.Y = y; this.T = y ? TA.filter((t) => t.type === y.id) : []; if (this.state.ti >= this.T.length) this.state.ti = 0; this.setState({ ok: true }); }, () => { if (!this.dead) MZ.toast('Нет связи — задачи не загрузились'); });
+      this.Y = y; this.T = y ? TA.filter((t) => t.type === y.id) : []; this.setState(this.state.ti >= this.T.length ? { ok: true, ti: 0 } : { ok: true }); }, () => { if (!this.dead) MZ.toast('Нет связи — задачи не загрузились'); });
     MZ.mj();
   }
   componentWillUnmount() { this.dead = true; this.prefStop(); clearTimeout(this.ht); clearTimeout(this.tt); clearTimeout(this.rt);
@@ -2489,10 +2499,10 @@ class Component extends DCLogic {
     v.tapUpd = () => { this.play('upd'); this.setState({ upd: 1 }); setTimeout(() => { if (!this.dead) this.setState({ upd: 2 }); }, 900); };
     v.updLabel = st.upd === 1 ? 'Проверяю обновления…' : st.upd === 2 ? 'У вас последняя версия' : 'Загрузить свежую версию'; v.updOk = st.upd === 2 ? '1' : '0';
     v.knLabel = '1 семестр: знаю ' + st.known.length + ' из 66';
-    v.conf = st.conf; v.confText = 'Снимутся все ' + st.known.length + ' отметок 1 семестра. Отменить это нельзя.';
-    v.askReset = () => { this.play('trash'); if (st.known.length) this.setState({ conf: true }); };
+    v.conf = st.conf; const kn0 = MZ.known(1) + MZ.known(2); v.confText = ((k) => 'Будет снято ' + k + ' ' + (k % 10 === 1 && k % 100 !== 11 ? 'отметка' : (k % 10 >= 2 && k % 10 <= 4 && (k % 100 < 10 || k % 100 >= 20)) ? 'отметки' : 'отметок') + ' в 1 и 2 семестре. Прочитанное останется.')(kn0);
+    v.askReset = () => { this.play('trash'); if (kn0) this.setState({ conf: true }); else this.say('Отметок «Знаю» пока нет'); };
     v.cancelReset = () => this.setState({ conf: false });
-    v.doReset = () => { this.setState({ conf: false, known: [] }); this.say('Отметки «Знаю» сброшены'); };
+    v.doReset = () => { MZ.resetKnow(); this.setState({ conf: false, known: MZ.knownList(MZ.sem || 1) }); this.say('Отметки «Знаю» сброшены'); };
     v.toast = st.toast; v.toastOn = !!st.toast;
     {
     const LV = {"1": ["База", "var(--green)", "var(--greent)"], "2": ["Средний", "#d98a00", "rgba(255,176,32,.16)"], "3": ["Сложный", "var(--red)", "var(--redt)"]};
@@ -2592,7 +2602,7 @@ class Component extends DCLogic {
     v.tapUpd = () => { this.play('upd'); this.setState({ upd: 1 }); setTimeout(() => { if (!this.dead) this.setState({ upd: 2 }); }, 900); };
     v.updLabel = st.upd === 1 ? 'Проверяю обновления…' : st.upd === 2 ? 'У вас последняя версия' : 'Загрузить свежую версию'; v.updOk = st.upd === 2 ? '1' : '0';
     v.knLabel = '1 семестр: знаю ' + st.kn + ' из 66';
-    v.conf = st.conf; v.confText = 'Снимутся все ' + st.kn + ' отметок 1 семестра. Отменить это нельзя.';
+    v.conf = st.conf; const kn0 = MZ.known(1) + MZ.known(2); v.confText = ((k) => 'Будет снято ' + k + ' ' + (k % 10 === 1 && k % 100 !== 11 ? 'отметка' : (k % 10 >= 2 && k % 10 <= 4 && (k % 100 < 10 || k % 100 >= 20)) ? 'отметки' : 'отметок') + ' в 1 и 2 семестре. Прочитанное останется.')(kn0);
     v.askReset = () => { this.play('trash'); if (st.kn > 0) this.setState({ conf: true }); };
     v.cancelReset = () => this.setState({ conf: false });
     v.doReset = () => this.setState({ conf: false, kn: 0 });
