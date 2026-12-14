@@ -112,8 +112,10 @@ html[data-warm="1"][data-theme="dusk"]{background:#14100c}html[data-warm="1"][da
 #mz-app,#mz-over{position:fixed;inset:0}
 html.mz-sa,html.mz-sa body{height:var(--mz-h,100%)}
 html.mz-sa #mz-app,html.mz-sa #mz-over{bottom:auto;height:var(--mz-h,100%)}
-html.mz-sa .mozi-app{bottom:calc(14px + env(safe-area-inset-bottom,0px) - var(--mz-gap,0px))}
-html.mz-sa .mz-app-toast{bottom:calc(40px + env(safe-area-inset-bottom,0px) - var(--mz-gap,0px))}
+html.mz-sa .mozi-app{bottom:calc(22px - var(--mz-gap,0px))}
+html.mz-sa .mz-app-toast{bottom:calc(104px - var(--mz-gap,0px))}
+html.mz-sa .mz-phone>div>[style*="bottom: 22px"]{bottom:22px!important}
+html.mz-sa .mz-phone>div>[style*="bottom: 28px"]{bottom:28px!important}
 #mz-app>div,#mz-over>div{width:100%!important;height:100%!important;min-height:0!important}
 #mz-over{z-index:60;visibility:hidden;transform:translateX(100%)}
 #mz-over.in{visibility:visible;transform:none;transition:transform .44s cubic-bezier(.22,1,.36,1)}
