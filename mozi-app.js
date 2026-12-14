@@ -8,7 +8,7 @@
    ══════════════════════════════════════════════════════════════════════ */
 (function () {
   'use strict';
-  var VERSION = 151;
+  var VERSION = 152;
   var H = document.documentElement, D = document;
   function get(k) { try { return localStorage.getItem(k); } catch (e) { return null; } }
   function put(k, v) { try { if (v == null) localStorage.removeItem(k); else localStorage.setItem(k, String(v)); } catch (e) {} }
@@ -379,13 +379,15 @@
     paintBars();
   };
   /* «назад» внутри страницы: если предыдущий адрес — тот, куда идём, то по истории (жест «назад» работает так же) */
-  var stack = [location.hash || ''];
+  /* список билетов — и «#», и «#list» (у вкладок и рейла свой адрес: «#» у них значит «этот же экран») */
+  var norm = function (h) { return (!h || h === '#' || h === '#list') ? '' : h; };
+  var stack = [norm(location.hash)];
   addEventListener('hashchange', function () {
-    var h = location.hash || '';
+    var h = norm(location.hash);
     if (stack.length > 1 && stack[stack.length - 2] === h) stack.pop(); else stack.push(h);
   });
   MZ.back = function (to) {
-    to = to ? (to.charAt(0) === '#' ? to : '#' + to) : '';
+    to = norm(to ? (to.charAt(0) === '#' ? to : '#' + to) : '');
     if (stack.length > 1 && stack[stack.length - 2] === to) history.back(); else location.hash = to;
   };
   MZ.current = function () { return cur; };
