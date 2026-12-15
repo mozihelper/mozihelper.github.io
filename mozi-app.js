@@ -8,7 +8,7 @@
    ══════════════════════════════════════════════════════════════════════ */
 (function () {
   'use strict';
-  var VERSION = 153;
+  var VERSION = 154;
   var H = document.documentElement, D = document;
   function get(k) { try { return localStorage.getItem(k); } catch (e) { return null; } }
   function put(k, v) { try { if (v == null) localStorage.removeItem(k); else localStorage.setItem(k, String(v)); } catch (e) {} }
@@ -16,11 +16,11 @@
   var MZ = window.MZ = { version: VERSION };
 
   /* ── тема ── */
-  MZ.th = function () { return H.getAttribute('data-theme') === 'paper' ? 'd' : 'n'; };
-  MZ.mode = function () { return get('la_tmode') === 'auto' ? 'a' : MZ.th(); };
+  /* цвет «Лекция ГН» (la_acc = g) — только дневная тема */
+  MZ.th = function () { return get('la_acc') === 'g' || H.getAttribute('data-theme') === 'paper' ? 'd' : 'n'; };
+  MZ.mode = function () { return get('la_tmode') === 'auto' && get('la_acc') !== 'g' ? 'a' : MZ.th(); };
   function paintBars() {
-    var t = MZ.th(), w = get('la_warm') === '1';
-    var bg = t === 'd' && !w && get('la_gn') === '1' ? '#f3f3f3' : { n: '#0b0b0d', d: '#f2f2f7', nw: '#14100c', dw: '#f4ecdd' }[t + (w ? 'w' : '')];
+    var bg = { n: '#0b0b0d', d: '#f2f2f7', nw: '#14100c', dw: '#f4ecdd' }[MZ.th() + (get('la_warm') === '1' ? 'w' : '')];
     var list = D.querySelectorAll('meta[name="theme-color"]');
     for (var i = 0; i < list.length; i++) list[i].parentNode.removeChild(list[i]);
     var m = D.createElement('meta'); m.name = 'theme-color'; m.content = bg; D.head.appendChild(m);
@@ -28,9 +28,8 @@
   MZ.paintBars = paintBars;
   /* ── настройки вида: одни ключи la_* для всех страниц и экранов ── */
   var PREF = {
-    acc:   { k: 'la_acc',   r: function (x) { return /^[bov]$/.test(x || '') ? x : 'b'; }, w: function (v) { return v; } },
+    acc:   { k: 'la_acc',   r: function (x) { return /^[bovg]$/.test(x || '') ? x : 'b'; }, w: function (v) { return v; } },   /* g — «Лекция ГН» */
     warm:  { k: 'la_warm',  r: function (x) { return x === '1'; }, w: function (v) { return v ? '1' : '0'; } },
-    gn:    { k: 'la_gn',    r: function (x) { return x === '1'; }, w: function (v) { return v ? '1' : '0'; } },   /* тема «Лекция ГН» (поверх дневной) */
     fs:    { k: 'la_fsz',   r: function (x) { var n = parseInt(x == null ? '2' : x, 10); return isNaN(n) ? 2 : Math.max(0, Math.min(4, n)); }, w: function (v) { return String(v); } },
     save:  { k: 'la_save',  r: function (x) { return x === '1'; }, w: function (v) { return v ? '1' : '0'; } },
     anim:  { k: 'la_anim',  r: function (x) { return x !== '0'; }, w: function (v) { return v ? '1' : '0'; } },
@@ -43,7 +42,7 @@
   function prefClass(st) {
     var p = MZ.prefs(), v = function (k) { return st && k in st ? st[k] : p[k]; };
     var save = v('save');
-    return (v('warm') ? ' mz-w' : '') + (v('gn') ? ' mz-k' : '') + (v('acc') === 'o' ? ' mz-o' : v('acc') === 'v' ? ' mz-v' : '')
+    return (v('warm') ? ' mz-w' : '') + (v('acc') === 'o' ? ' mz-o' : v('acc') === 'v' ? ' mz-v' : v('acc') === 'g' ? ' mz-k' : '')
       + (save || !v('anim') ? ' mz-s' : '') + (save || !v('glass') ? ' mz-ng' : '') + (save || !v('glow') ? ' mz-nglow' : '');
   }
   /* каждый экран (из макета) получает настройки при создании и ставит классы по ним — до первой отрисовки */
@@ -56,13 +55,12 @@
   };
   var lastAW = null;
   function applyAttrs() {
-    var p = MZ.prefs(), aw = p.acc + (p.warm ? 'w' : '') + (p.gn ? 'k' : '');
+    var p = MZ.prefs(), aw = p.acc + (p.warm ? 'w' : '');
     /* чертежи живых доказательств следят за data-theme: при смене цвета или тёплого оттенка — тоже перерисовать */
     if (lastAW !== null && lastAW !== aw) setTimeout(function () { H.setAttribute('data-theme', H.getAttribute('data-theme') || 'dusk'); }, 0);
     if (lastAW !== null && lastAW !== aw) paintBars();
     lastAW = aw;
     if (p.warm) H.setAttribute('data-warm', '1'); else H.removeAttribute('data-warm');
-    if (p.gn) H.setAttribute('data-gn', '1'); else H.removeAttribute('data-gn');
     H.setAttribute('data-acc', p.acc);
     H.setAttribute('data-fsz', String(p.fs));
     if (p.save) H.setAttribute('data-save', '1'); else H.removeAttribute('data-save');
@@ -72,6 +70,7 @@
   }
   MZ.applyAttrs = applyAttrs;
   MZ.setTh = function (t, mode) {
+    if (get('la_acc') === 'g') { t = 'd'; if (mode !== 'd') mode = 'd'; }
     var v = t === 'd' ? 'paper' : 'dusk';
     put('la_theme', v);
     put('la_tmode', mode === 'a' ? 'auto' : null);
@@ -101,6 +100,8 @@
         MZ.setTh(now.th, now.mode || now.th); changed = true;
       }
       for (var k in PREF) if (k in now && now[k] !== last[k]) { put(PREF[k].k, PREF[k].w(now[k])); changed = true; }
+      /* выбран цвет «Лекция ГН» — тема по-настоящему дневная (и в хранилище, и у <html>), «Как в системе» снимается */
+      if (now.acc === 'g' && (get('la_theme') !== 'paper' || get('la_tmode') || H.getAttribute('data-theme') !== 'paper')) { MZ.setTh('d', 'd'); changed = true; }
     }
     inst.__last = now;
     applyAttrs();
@@ -170,9 +171,31 @@
     return w.p;
   };
   /* вставить билет в контейнер: формулы уже готовы, скрипты живых доказательств — запускаем */
+  /* цвет «Лекция ГН»: карточки оформлены как слайды лекций. Разделу — вид (data-k) и метка как на слайдах:
+     «Теор.», «Утв.», «Лемма.», «Следствие.», «Пример.», «Замечание.»; заголовок-«вид» (просто «Теорема») — data-g, его прячет CSS.
+     Метки видны только при этом цвете (класс mz-k). */
+  var GNK = [[/^Теорем/, 'thm', 'Теор.'], [/^Утвержден/, 'st', 'Утв.'], [/^Лемм/, 'lem', 'Лемма.'], [/^Следстви/, 'cor', 'Следствие.'],
+    [/^Пример/, 'ex', 'Пример.'], [/^Замечани/, 'note', 'Замечание.'], [/^Определени/, 'def', ''], [/^Свойств/, 'prop', '']];
+  var GNG = /^(Теорема|Утверждение|Лемма|Следствие|Пример|Примеры|Замечание|Замечания|Определение|Определения)$/;
+  function gnTag(host) {
+    var list = host.querySelectorAll('.mzc-sec, .mzc-note');
+    for (var i = 0; i < list.length; i++) {
+      var s = list[i], h = s.firstElementChild; if (!h || !h.classList.contains('mzc-h') || s.hasAttribute('data-k')) continue;
+      var t = (h.textContent || '').replace(/\s+/g, ' ').trim(), k = '', lb = '';
+      for (var j = 0; j < GNK.length; j++) if (GNK[j][0].test(t)) { k = GNK[j][1]; lb = GNK[j][2]; break; }
+      if (!k) { if (s.classList.contains('mzc-thm')) { k = 'thm'; lb = 'Теор.'; } else if (s.classList.contains('mzc-ex')) { k = 'ex'; lb = 'Пример.'; }
+        else if (s.classList.contains('mzc-note')) { k = 'note'; lb = 'Замечание.'; } else k = 'def'; }
+      s.setAttribute('data-k', k); if (GNG.test(t)) s.setAttribute('data-g', '1');
+      var b = h.nextElementSibling; if (!lb || !b || !b.classList.contains('mzc-b')) continue;
+      var p = b.firstElementChild, sp = D.createElement('span'); sp.className = 'mzk-lbl'; sp.textContent = lb;
+      if (p && p.classList.contains('mz-p')) p.insertBefore(sp, p.firstChild);
+      else { sp.className = 'mzk-lbl mzk-lbb'; b.insertBefore(sp, p); }
+    }
+  }
   MZ.fillCard = function (host, sem, n, q) {
     var c = q && q[n]; if (!host || !c) return false;
     host.innerHTML = '<div class="q-card open" data-q="' + n + '">' + c[0] + '</div>';
+    gnTag(host);
     if (c[2]) c[2].forEach(function (code) { var s = D.createElement('script'); s.text = code; host.appendChild(s); });
     host.__q = sem + ':' + n;
     return true;
@@ -325,6 +348,7 @@
   function rereadTheme() {
     var v = get('la_theme') === 'paper' ? 'paper' : 'dusk';
     if (get('la_tmode') === 'auto' && window.matchMedia) v = matchMedia('(prefers-color-scheme: light)').matches ? 'paper' : 'dusk';
+    if (get('la_acc') === 'g') v = 'paper';
     if (H.getAttribute('data-theme') !== v) H.setAttribute('data-theme', v);
     paintBars();
   }
